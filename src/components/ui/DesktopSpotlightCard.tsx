@@ -5,7 +5,6 @@ import React, { useRef, useState, useSyncExternalStore } from 'react';
 interface DesktopSpotlightCardProps {
   children: React.ReactNode;
   className?: string;
-  glowColor?: string;
 }
 
 function subscribeDesktop(callback: () => void) {
@@ -27,7 +26,6 @@ function getServerSnapshot() {
 export function DesktopSpotlightCard({
   children,
   className = '',
-  glowColor = 'rgba(16, 185, 129, 0.12)',
 }: DesktopSpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, getServerSnapshot);
@@ -75,12 +73,12 @@ export function DesktopSpotlightCard({
       }}
       className={`relative overflow-hidden ${className}`}
     >
-      {/* Desktop-only Interactive Spotlight Cursor Glow */}
+      {/* Desktop-only neutral spotlight following the cursor */}
       {isDesktop && mousePos && (
         <div
           className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-10"
           style={{
-            background: `radial-gradient(550px circle at ${mousePos.x}px ${mousePos.y}px, ${glowColor}, transparent 60%)`,
+            background: `radial-gradient(550px circle at ${mousePos.x}px ${mousePos.y}px, color-mix(in oklab, var(--fg) 6%, transparent), transparent 60%)`,
           }}
         />
       )}

@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Suika Studio is a creative developer studio and community for building, experimenting, and shipping Web apps, IoT, Infrastructure, and multi-functional WhatsApp Bots (Suika Bot & Fake Saldo).',
     start_url: '/',
     display: 'standalone',
-    background_color: '#09090b',
-    theme_color: '#09090b',
+    background_color: '#121317',
+    theme_color: '#121317',
     icons: [
       {
         src: '/favicon.ico',
