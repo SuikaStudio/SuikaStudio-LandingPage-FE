@@ -27,7 +27,7 @@ function BlinkingCaret() {
 
   return (
     <span
-      className={`inline-block w-[3px] sm:w-[4px] h-[0.82em] ml-1.5 bg-emerald-500 dark:bg-emerald-400 align-middle transition-opacity duration-75 ${
+      className={`inline-block w-[3px] sm:w-[4px] h-[0.82em] ml-1.5 bg-brand align-middle transition-opacity duration-75 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
       aria-hidden="true"
@@ -61,14 +61,14 @@ function TypewriterTitleInner({
       {/* Invisible layout anchor to prevent layout shift while typing */}
       <div
         aria-hidden="true"
-        className="invisible pointer-events-none select-none text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight"
+        className="invisible pointer-events-none select-none text-3xl sm:text-5xl lg:text-6xl font-heading tracking-tight"
       >
         <span>{text}</span>
         <span className="inline-block w-[3px] sm:w-[4px] h-[0.82em] ml-1.5 align-middle" />
       </div>
 
       {/* Single Semantic H2 for SEO & Screen Readers + Visible Typing Layer */}
-      <h2 className="absolute inset-0 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+      <h2 className="absolute inset-0 text-3xl sm:text-5xl lg:text-6xl font-heading tracking-tight text-fg">
         <span className="sr-only">{text}</span>
         <span aria-hidden="true">
           <span>{displayedText}</span>
@@ -201,12 +201,12 @@ function ImageZoomLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${target.title} Preview`}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-zinc-950/90 backdrop-blur-md p-4 sm:p-6 select-none"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-grey-1200/90 backdrop-blur-md p-4 sm:p-6 select-none"
       onClick={onClose}
     >
       {/* Top Bar: Title & Close Button */}
       <div className="fixed top-4 inset-x-4 sm:top-6 sm:inset-x-8 z-20 flex items-center justify-between pointer-events-none">
-        <span className="rounded-full border border-zinc-800 bg-zinc-900/85 px-4 py-1.5 text-xs font-mono text-zinc-200 backdrop-blur-md">
+        <span className="rounded-full border border-grey-900 bg-grey-1100/85 px-4 py-2 text-xs font-mono text-grey-20 backdrop-blur-md">
           {target.title}
         </span>
         <button
@@ -216,7 +216,7 @@ function ImageZoomLightbox({
             onClose();
           }}
           aria-label={isId ? "Tutup gambar" : "Close image"}
-          className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-900/90 text-zinc-100 hover:bg-zinc-800 active:scale-95 transition-all cursor-pointer shadow-lg"
+          className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-grey-900 bg-grey-1100/90 text-grey-20 hover:bg-grey-1000 active:scale-95 transition-all cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
@@ -234,7 +234,7 @@ function ImageZoomLightbox({
           transition: isDragging ? "none" : "transform 200ms ease-out",
           touchAction: scale > 1 ? "none" : "manipulation",
         }}
-        className={`relative w-full max-w-3xl aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl ${
+        className={`relative w-full max-w-3xl aspect-[16/10] overflow-hidden rounded-md border border-grey-900 bg-grey-1200 ${
           scale > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
         }`}
       >
@@ -251,14 +251,14 @@ function ImageZoomLightbox({
       {/* Bottom Floating Zoom Controls */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="fixed bottom-6 z-20 flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/90 p-1.5 text-zinc-100 shadow-xl backdrop-blur-md"
+        className="fixed bottom-6 z-20 flex items-center gap-2 rounded-full border border-grey-900 bg-grey-1100/90 p-2 text-grey-20 backdrop-blur-md"
       >
         <button
           type="button"
           onClick={handleZoomOut}
           disabled={scale <= 1}
           aria-label="Zoom out"
-          className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-zinc-800 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-grey-1000 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
         >
           <ZoomOut className="h-4 w-4" />
         </button>
@@ -267,10 +267,10 @@ function ImageZoomLightbox({
           type="button"
           onClick={handleReset}
           aria-label="Reset zoom"
-          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-mono font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-mono font-medium text-grey-20 hover:bg-grey-1000 transition-colors cursor-pointer"
         >
           <span>{Math.round(scale * 100)}%</span>
-          {scale !== 1 && <RotateCcw className="h-3 w-3 text-zinc-400" />}
+          {scale !== 1 && <RotateCcw className="h-3 w-3 text-grey-300" />}
         </button>
 
         <button
@@ -278,7 +278,7 @@ function ImageZoomLightbox({
           onClick={handleZoomIn}
           disabled={scale >= 3}
           aria-label="Zoom in"
-          className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-zinc-800 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-grey-1000 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
         >
           <ZoomIn className="h-4 w-4" />
         </button>
@@ -383,7 +383,7 @@ function ProjectImageWithCursor({
           onSelect();
         }
       }}
-      className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-950 cursor-zoom-in lg:cursor-none"
+      className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-grey-1200 cursor-zoom-in lg:cursor-none"
     >
       <Image
         src={imageSrc}
@@ -401,11 +401,11 @@ function ProjectImageWithCursor({
         className="hidden lg:block pointer-events-none absolute top-0 left-0 z-20 will-change-transform"
       >
         <div
-          className={`-translate-x-1/2 -translate-y-1/2 flex h-11 px-5 items-center justify-center rounded-full border border-zinc-200/30 bg-white text-zinc-950 shadow-xl transition-all duration-200 ease-out ${
+          className={`-translate-x-1/2 -translate-y-1/2 flex h-11 px-5 items-center justify-center rounded-full border border-grey-200 bg-grey-0 text-grey-1200 transition-all duration-200 ease-out ${
             isHovered ? "scale-100 opacity-100" : "scale-75 opacity-0"
           }`}
         >
-          <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap">
+          <span className="flex items-center gap-1.5 text-xs font-heading tracking-wide whitespace-nowrap">
             <span>{visitLabel}</span>
             <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5]" />
           </span>
@@ -413,7 +413,7 @@ function ProjectImageWithCursor({
       </div>
 
       {/* Mobile Zoom Hint Badge */}
-      <div className="lg:hidden absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-zinc-700/70 bg-zinc-950/75 px-3 py-1 text-[11px] font-medium text-zinc-200 backdrop-blur-md pointer-events-none">
+      <div className="lg:hidden absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-grey-900 bg-grey-1200/75 px-3 py-1 text-xs font-medium text-grey-20 backdrop-blur-md pointer-events-none">
         <ZoomIn className="h-3.5 w-3.5" />
         <span>{locale === "id" ? "Perbesar" : "Zoom"}</span>
       </div>
@@ -451,12 +451,12 @@ export function Products() {
   return (
     <section
       id="showcase"
-      className="w-full py-28 sm:py-40 lg:py-52 scroll-mt-20 bg-zinc-100/90 dark:bg-zinc-900/60 border-y border-zinc-200/90 dark:border-zinc-800/90 relative backdrop-blur-xs"
+      className="w-full py-28 sm:py-40 lg:py-52 scroll-mt-20 bg-elevated/60 border-y border-line relative"
     >
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-28 2xl:px-36">
         {/* Section Header */}
-        <div className="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8 mb-24 sm:mb-36 max-w-5xl">
-          <p className="text-xs font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+        <div className="border-b border-line pb-8 mb-24 sm:mb-36 max-w-5xl">
+          <p className="text-xs font-mono uppercase tracking-widest text-muted">
             {s.tag}
           </p>
           <ShowcaseTypingTitle text={s.title} />
@@ -465,16 +465,16 @@ export function Products() {
         {/* 2 Core Projects (Expansive Left-Right Split with Desktop Spotlight) */}
         <div className="space-y-36 sm:space-y-52 lg:space-y-64">
           {/* 1. SUIKA BOT */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 xl:gap-28 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 xl:gap-28 items-center">
             {/* Left: Text & Action */}
-            <div className="lg:col-span-5 flex flex-col justify-center">
-              <span className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">
+            <div className="flex flex-col justify-center">
+              <span className="font-mono text-xs uppercase tracking-widest text-brand-fg font-medium">
                 {s.suikaBot.tag}
               </span>
-              <h3 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              <h3 className="mt-4 text-3xl sm:text-5xl font-heading tracking-tight text-fg">
                 {s.suikaBot.title}
               </h3>
-              <p className="mt-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+              <p className="mt-5 text-base sm:text-lg text-muted leading-relaxed font-normal">
                 <FlowingText text={s.suikaBot.desc} staggerMs={40} />
               </p>
               <div className="mt-8">
@@ -482,7 +482,7 @@ export function Products() {
                   href={siteConfig.links.botInvite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 dark:bg-zinc-50 px-6 py-3 text-xs sm:text-sm font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent pl-6 pr-4 py-2.5 text-xs sm:text-sm font-heading text-on-accent hover:opacity-90 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 >
                   <span>{s.suikaBot.inviteBtn}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -491,10 +491,9 @@ export function Products() {
             </div>
 
             {/* Right: Project Image with Overflow-Clipped "Visit Page" Cursor (Desktop) & Image Zoom (Mobile) */}
-            <div className="lg:col-span-7">
+            <div>
               <DesktopSpotlightCard
-                glowColor="rgba(16, 185, 129, 0.16)"
-                className="group rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-gradient-to-tr from-emerald-500/10 via-zinc-50/90 to-emerald-500/5 dark:from-emerald-950/30 dark:via-zinc-950/70 dark:to-zinc-950 p-3 sm:p-4 shadow-sm transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+                className="group rounded-xl border border-line bg-surface p-2 sm:p-4"
               >
                 <ProjectImageWithCursor
                   title={s.suikaBot.title}
@@ -515,16 +514,16 @@ export function Products() {
           </div>
 
           {/* 2. FAKE SALDO */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 xl:gap-28 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 xl:gap-28 items-center">
             {/* Left: Text & Action */}
-            <div className="lg:col-span-5 flex flex-col justify-center">
-              <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
+            <div className="flex flex-col justify-center">
+              <span className="font-mono text-xs uppercase tracking-widest text-muted font-medium">
                 {s.fakeSaldo.tag}
               </span>
-              <h3 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              <h3 className="mt-4 text-3xl sm:text-5xl font-heading tracking-tight text-fg">
                 {s.fakeSaldo.title}
               </h3>
-              <p className="mt-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+              <p className="mt-5 text-base sm:text-lg text-muted leading-relaxed font-normal">
                 <FlowingText text={s.fakeSaldo.desc} staggerMs={40} />
               </p>
               <div className="mt-8">
@@ -532,7 +531,7 @@ export function Products() {
                   href={siteConfig.links.fakeSaldo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 dark:bg-zinc-50 px-6 py-3 text-xs sm:text-sm font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent pl-6 pr-4 py-2.5 text-xs sm:text-sm font-heading text-on-accent hover:opacity-90 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 >
                   <span>{s.fakeSaldo.openBtn}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -541,10 +540,9 @@ export function Products() {
             </div>
 
             {/* Right: Project Image with Overflow-Clipped "Visit Page" Cursor (Desktop) & Image Zoom (Mobile) */}
-            <div className="lg:col-span-7">
+            <div>
               <DesktopSpotlightCard
-                glowColor="rgba(14, 165, 233, 0.16)"
-                className="group rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-gradient-to-tr from-sky-500/10 via-zinc-50/90 to-sky-500/5 dark:from-sky-950/30 dark:via-zinc-950/70 dark:to-zinc-950 p-3 sm:p-4 shadow-sm transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+                className="group rounded-xl border border-line bg-surface p-2 sm:p-4"
               >
                 <ProjectImageWithCursor
                   title={s.fakeSaldo.title}

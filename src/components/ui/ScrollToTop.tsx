@@ -42,7 +42,7 @@ export function ScrollToTop() {
         onClick={scrollToTop}
         aria-label={label}
         title={label}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 text-zinc-700 dark:text-zinc-300 shadow-md backdrop-blur-md hover:text-zinc-950 dark:hover:text-zinc-50 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all hover:-translate-y-1 active:translate-y-0 cursor-pointer"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface/90 text-muted backdrop-blur-md hover:text-fg hover:border-line-strong transition-all hover:-translate-y-1 active:translate-y-0 cursor-pointer"
       >
         <ArrowUp className="h-4 w-4" />
       </button>

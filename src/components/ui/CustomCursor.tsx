@@ -113,7 +113,7 @@ export function CustomCursor() {
         className="absolute top-0 left-0 will-change-transform"
       >
         <div
-          className={`-translate-x-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-zinc-950 dark:bg-zinc-50 transition-all duration-200 ease-out ${
+          className={`-translate-x-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-fg transition-all duration-200 ease-out ${
             isInsideImageCursor
               ? 'scale-0 opacity-0'
               : isHovering
@@ -133,8 +133,8 @@ export function CustomCursor() {
             isInsideImageCursor
               ? 'scale-0 opacity-0 border-transparent bg-transparent'
               : isHovering
-                ? 'scale-135 border-emerald-500/80 bg-emerald-500/15 dark:border-emerald-400 dark:bg-emerald-400/20 backdrop-blur-2xs'
-                : 'scale-100 border-zinc-900/35 dark:border-zinc-100/35 bg-transparent'
+                ? 'scale-135 border-brand bg-brand/15'
+                : 'scale-100 border-fg/35 bg-transparent'
           }`}
         />
       </div>
