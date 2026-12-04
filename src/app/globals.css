@@ -1,24 +1,110 @@
 @import "tailwindcss";
 
 @variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
+
+@theme {
+  --color-grey-0: #ffffff;
+  --color-grey-10: #f8f9fc;
+  --color-grey-20: #eff2f7;
+  --color-grey-50: #e6eaf0;
+  --color-grey-100: #e1e6ec;
+  --color-grey-200: #cdd4dc;
+  --color-grey-300: #b2bbc5;
+  --color-grey-400: #b7bfd9;
+  --color-grey-800: #45474d;
+  --color-grey-900: #2f3034;
+  --color-grey-1000: #212226;
+  --color-grey-1100: #18191d;
+  --color-grey-1200: #121317;
+
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-2xl: 48px;
+
+  --font-weight-heading: 450;
+
+  --text-display: 6.125rem;
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -1.8px;
+  --text-display--font-weight: 450;
+
+  --text-h1: 4.5rem;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -1.5px;
+  --text-h1--font-weight: 450;
+
+  --text-h2: 2.625rem;
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.73px;
+  --text-h2--font-weight: 450;
+
+  --text-body: 1.09375rem;
+  --text-body--line-height: 1.45;
+
+  --animate-letter-float: letter-float 5s ease-in-out infinite;
+
+  @keyframes letter-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.15em);
+    }
+  }
+}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-subtle: var(--subtle);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  /* Merah Semangka, only for "don't"/wrong markers (design.md 10.11). */
+  --color-danger: #ee1a22;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
+  --surface: #ffffff;
+  --elevated: #f8f9fc;
+  --subtle: #eff2f7;
+  --fg: #202124;
+  --muted: #45474d;
+  --line: #e1e6ec;
+  --line-strong: #767676;
+  --accent: #121317;
+  --on-accent: #ffffff;
+  --brand: #b4e41c;
+  --brand-fg: #617b0f;
   color-scheme: light;
 }
 
 :root.dark,
 [data-theme="dark"] {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --surface: #121317;
+  --elevated: #18191d;
+  --subtle: #212226;
+  --fg: #f8f9fc;
+  --muted: #b2bbc5;
+  --line: #2f3034;
+  --line-strong: #767676;
+  --accent: #f8f9fc;
+  --on-accent: #121317;
+  --brand: #b4e41c;
+  --brand-fg: #b4e41c;
   color-scheme: dark;
 }
 
@@ -28,8 +114,8 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--surface);
+  color: var(--fg);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
@@ -38,7 +124,7 @@ body {
 /* Antigravity-style dot grid background: opacity strictly fades on dots only (0% outer edges to 100% center) */
 .bg-grid-ambient {
   background-image: radial-gradient(rgba(0, 0, 0, 0.25) 1.5px, transparent 1.5px);
-  background-size: 30px 30px;
+  background-size: 32px 32px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 25%, transparent 88%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 25%, transparent 88%);
 }
@@ -46,7 +132,7 @@ body {
 :root.dark .bg-grid-ambient,
 [data-theme="dark"] .bg-grid-ambient {
   background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
-  background-size: 30px 30px;
+  background-size: 32px 32px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 25%, transparent 88%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 25%, transparent 88%);
 }
