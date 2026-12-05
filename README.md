@@ -9,8 +9,7 @@
   <h3>Suika Studio — Dev's Creative Studio (Web, IoT, Infra & Bots)</h3>
 
   <p>
-    <strong>Studio & Komunitas Developer Kreatif untuk Membangun, Merancang, Berdiskusi, Belajar, dan Bereksperimen.</strong><br />
-    <em>A creative developer studio and community for building, designing, discussing, learning, and experimentation.</em>
+    <strong>A creative developer studio and community for building, designing, discussing, learning, and experimenting.</strong>
   </p>
 
   <p>
@@ -33,17 +32,15 @@
 
 ---
 
-## 📌 Tentang Proyek Ini (Overview)
+## 📌 Overview
 
-**`suikastudio-web`** adalah repositori portal web resmi untuk **[Suika Studio](https://suikastd.dev)** — sebuah studio sekaligus komunitas developer kreatif yang berfokus pada pengembangan **Web, IoT, Infrastruktur (Infra), dan Bot**.
+**`suikastudio-web`** is the official website of **[Suika Studio](https://suikastd.dev)**, a creative developer studio and community focused on **Web, IoT, Infrastructure, and Bots**.
 
-Website ini dirancang sebagai *official hub* untuk memperkenalkan identitas tim, filosofi kolaborasi kami, serta memamerkan berbagai karya eksperimen yang telah dirilis dan digunakan oleh publik.
+It serves as the studio's official hub: it introduces who we are, how we work together, and the experiments we have shipped for the public.
 
 ---
 
-## 🚀 Karya Unggulan Kami (Featured Works)
-
-Berikut adalah produk dan eksperimen utama dari ekosistem **Suika Studio** yang ditampilkan di portal ini:
+## 🚀 Featured Works
 
 ### 1. 🤖 Suika Bot — Multi-Functional WhatsApp Bot
 > **URL:** [https://bot.suikastd.dev](https://bot.suikastd.dev)
@@ -54,7 +51,7 @@ Berikut adalah produk dan eksperimen utama dari ekosistem **Suika Studio** yang 
   </a>
 </p>
 
-**Suika Bot** adalah bot WhatsApp serbaguna dengan beragam fitur yang dirancang untuk mempermudah aktivitas harian, membantu pengelolaan grup, meramaikan interaksi komunitas, dan menghadirkan pengalaman pengguna yang praktis langsung dari ruang obrolan.
+**Suika Bot** is a multi-purpose WhatsApp bot packed with features that make everyday tasks easier, help manage groups, and liven up community chats, all from inside the conversation.
 
 ---
 
@@ -67,110 +64,101 @@ Berikut adalah produk dan eksperimen utama dari ekosistem **Suika Studio** yang 
   </a>
 </p>
 
-**Fake Saldo** adalah simulator antarmuka web untuk membuat tampilan saldo dan riwayat transaksi palsu yang dirancang untuk hiburan dan keseruan bersama teman. Berjalan **100% di sisi klien (*client-side*)** langsung di dalam browser tanpa menyimpan atau melacak data pengguna di server.
-
----
-
-## ✨ Fitur Utama Website (`suikastudio-web`)
-
-- **🎨 Desain Editorial Modern & Monumental**:
-  - Mengusung tata letak *edge-to-edge* yang bersih dengan *ambient dot-grid*, pendaran cahaya dinamis (*Desktop Spotlight Card*), serta tipografi raksasa **`Suika Studio — Developers`** di bagian footer.
-- **⚡ Interaksi & Animasi Halus (*Zero Layout Shift*)**:
-  - **Typewriter Title & Sequential Reveal**: Judul utama menggunakan efek pengetikan (*typewriter*) dengan *in-flow layout anchor* sehingga tinggi elemen terkunci sejak frame pertama (`CLS = 0.000`).
-  - **Word-by-Word Flowing Text**: Animasi kemunculan teks kata demi kata yang mengalir halus saat *section* masuk ke layar (*IntersectionObserver*).
-  - **Interactive Project Preview**:
-    - **Desktop**: Kursor berubah menjadi tombol melayang **`Visit Page ↗` / `Kunjungi Halaman ↗`** yang mengikuti pergerakan mouse secara fleksibel di dalam batas gambar proyek dan langsung membuka halaman proyek di tab baru.
-    - **Mobile & Tablet**: Ketuk gambar proyek untuk membuka *Image Zoom Lightbox* interaktif (mendukung *zoom-in*, *zoom-out*, geser/*pan*, dan tutup cepat).
-- **🌐 Dwibahasa (ID / EN) & Tema Adaptif (Light / Dark Mode)**:
-  - Mendukung pergantian bahasa **Bahasa Indonesia (`ID`)** dan **English (`EN`)** secara instan, serta mode terang/gelap tanpa *hydration flash*.
-- **🔍 Struktur SEO & Core Web Vitals Kuat**:
-  - Dilengkapi *Structured Data* **Schema.org JSON-LD (`@graph`)** untuk `Organization`, `WebSite`, `SoftwareApplication` (*Suika Bot*), `WebApplication` (*Fake Saldo*), dan `FAQPage`.
-  - Menghasilkan `/sitemap.xml`, `/robots.txt`, dan `/manifest.webmanifest` otomatis melalui Next.js Metadata Routes.
+**Fake Saldo** is a web simulator for creating fake balance and transaction history screens, made purely for fun with friends. What you enter is only processed briefly on the server to build the display, then discarded: **nothing is stored or tracked**. See the [Privacy Policy](https://suikastd.dev/privacy-policy#fekk-saldo) for details.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Kategori | Teknologi |
+| Category | Technology |
 | :--- | :--- |
 | **Framework** | [Next.js 16](https://nextjs.org/) (App Router) |
 | **UI Library** | [React 19](https://react.dev/) + React Compiler |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) |
-| **Icons** | [Lucide React](https://lucide.dev/) & Custom SVG Brand Icons |
+| **Icons** | [Lucide React](https://lucide.dev/) & custom SVG brand icons |
 | **Font** | [Geist Sans & Geist Mono](https://vercel.com/font) (`next/font/google`) |
 | **Package Manager & Runtime** | [Bun](https://bun.sh/) |
+| **Hosting** | [Cloudflare Pages](https://pages.cloudflare.com/) (static export) |
 
 ---
 
-## 📂 Struktur Direktori
+## 📂 Project Structure
 
 ```text
 suikastudio-web/
 ├── public/
-│   ├── brand/                  # Aset identitas brand (logo-icon, logo-light, logo-dark, og-image)
-│   └── projects/               # Gambar pratinjau proyek (suikabot-preview.webp, fekk-saldo-preview.webp)
+│   ├── brand/                  # Logos (horizontal, vertical, logogram; light & dark), og-image
+│   │   └── applications/       # Brand application photos
+│   ├── projects/               # Project preview images
+│   └── _redirects              # Short URLs for Cloudflare Pages (/privacy, /tos, /terms)
 ├── src/
 │   ├── app/                    # Next.js App Router (layout, page, globals.css, robots, sitemap, manifest)
+│   │   ├── brand-guidelines/   # Brand Guidelines page
+│   │   ├── privacy-policy/     # Privacy Policy page
+│   │   └── terms-of-service/   # Terms of Service page
 │   ├── components/
+│   │   ├── brand/              # Brand Guidelines sections & components
 │   │   ├── layout/             # Navbar, Footer, ThemeToggle, LanguageToggle
+│   │   ├── legal/              # LegalDocument (shared by both legal pages)
 │   │   ├── sections/           # Hero, Statement, Products, Features, Faq, CommunityCta
-│   │   └── ui/                 # CustomCursor, FlowingText, DesktopSpotlightCard, AmbientBackgroundGlow, Icons
-│   ├── data/
-│   │   └── siteConfig.ts       # Konfigurasi terpusat untuk URL, tautan sosial, dan aset proyek
-│   ├── i18n/
-│   │   ├── dictionaries.ts     # Kamus lokalisasi dwibahasa (Indonesia & Inggris)
-│   │   └── LanguageContext.tsx # Provider state bahasa (ID / EN)
-│   └── types/                  # Definisi tipe TypeScript
-├── design.md                   # Dokumentasi arsitektur desain & spesifikasi fitur
+│   │   └── ui/                 # Shared UI: cursor, animations, scroll backdrop, table of contents, icons
+│   ├── data/                   # Site config, products, brand data, legal page metadata
+│   ├── i18n/                   # Indonesian & English dictionaries, legal page content, language provider
+│   └── types/                  # TypeScript types
+├── AGENTS.md                   # Project rules & design system (color, radius, spacing, component tokens)
 └── package.json
 ```
 
 ---
 
-## 💻 Cara Menjalankan di Lokal (Getting Started)
+## 💻 Getting Started
 
-Pastikan kamu sudah menginstal **[Bun](https://bun.sh/)** (direkomendasikan) atau **Node.js 20+**.
+Make sure you have **[Bun](https://bun.sh/)** (recommended) or **Node.js 20+** installed.
 
-1. **Clone repositori ini**
+1. **Clone the repository**
    ```bash
    git clone https://github.com/suikastudio/suikastudio-web.git
    cd suikastudio-web
    ```
 
-2. **Instal dependensi**
+2. **Install dependencies**
    ```bash
    bun install
    ```
 
-3. **Jalankan server development**
+3. **Start the development server**
    ```bash
    bun run dev
    ```
-   Buka [http://localhost:3000](http://localhost:3000) di browser untuk melihat hasilnya.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-4. **Build & jalankan versi produksi**
+4. **Build & preview the production version**
+
+   This project uses `output: "export"`, so the build produces static files in `out/` (this is what gets deployed to Cloudflare Pages). `next start` does **not** work with static export; preview the build with a static server instead:
    ```bash
    bun run build
-   bun run start
+   bunx serve out
    ```
 
-5. **Cek Linter**
+5. **Lint**
    ```bash
    bun run lint
    ```
 
 ---
 
-## 🤝 Terhubung dengan Suika Studio
+## 🤝 Connect with Suika Studio
 
-Ikuti perkembangan eksperimen terbaru kami di bidang **Web, IoT, Infra & Bot** atau sapa tim kami melalui kanal resmi berikut:
+Follow our latest experiments in **Web, IoT, Infra & Bots**, or say hi through our official channels:
 
-- 🌐 **Website Resmi**: [https://suikastd.dev](https://suikastd.dev)
+- 🌐 **Website**: [https://suikastd.dev](https://suikastd.dev)
 - 💻 **GitHub**: [github.com/suikastudio](https://github.com/suikastudio)
 - 📸 **Instagram**: [@suikastudio.dev](https://instagram.com/suikastudio.dev)
 - 🎵 **TikTok**: [@suikastudio.dev](https://tiktok.com/@suikastudio.dev)
 - 📘 **Facebook**: [facebook.com/suikastudio.dev](https://facebook.com/suikastudio.dev)
+
+Using our name or logo? Please follow the [Brand Guidelines](https://suikastd.dev/brand-guidelines). See also our [Privacy Policy](https://suikastd.dev/privacy-policy) and [Terms of Service](https://suikastd.dev/terms-of-service).
 
 ---
 

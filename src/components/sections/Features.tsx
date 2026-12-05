@@ -30,18 +30,18 @@ export function Features() {
   return (
     <section
       id="about"
-      className="w-full py-28 sm:py-40 lg:py-52 border-t border-zinc-200/80 dark:border-zinc-800/80 scroll-mt-20"
+      className="w-full py-28 sm:py-40 lg:py-52 border-t border-line scroll-mt-20"
     >
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-28 2xl:px-36">
         {/* Main Section Statement */}
         <div className="max-w-4xl">
-          <p className="text-xs font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+          <p className="text-xs font-mono uppercase tracking-widest text-muted">
             {t.aboutSection.tag}
           </p>
-          <h2 className="mt-3 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
+          <h2 className="mt-3 text-3xl sm:text-5xl lg:text-6xl font-heading tracking-tight text-fg leading-tight">
             {t.aboutSection.title}
           </h2>
-          <p className="mt-8 text-lg sm:text-2xl text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
+          <p className="mt-8 text-lg sm:text-2xl text-muted font-normal leading-relaxed">
             <FlowingText text={t.aboutSection.statement} staggerMs={22} />
           </p>
         </div>
@@ -49,7 +49,7 @@ export function Features() {
         {/* 3 Pillars Grid — Sequential 1 -> 2 -> 3 reveal with FlowingText descriptions */}
         <div
           ref={pillarsRef}
-          className="mt-20 sm:mt-28 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 pt-16 border-t border-zinc-200/60 dark:border-zinc-800/60"
+          className="mt-20 sm:mt-28 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 pt-16 border-t border-line"
         >
           {t.aboutSection.pillars.map((pillar, idx) => {
             const pillarDelay = idx * 450;
@@ -66,13 +66,13 @@ export function Features() {
                     : 'opacity-0 translate-y-5'
                 }`}
               >
-                <span className="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-4 group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors">
+                <span className="font-mono text-xs uppercase tracking-widest text-muted mb-4 group-hover:text-fg transition-colors">
                   0{idx + 1}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                <h3 className="text-xl sm:text-2xl font-heading tracking-tight text-fg group-hover:text-brand-fg transition-colors">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+                <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed font-normal">
                   <FlowingText
                     text={pillar.desc}
                     active={pillarsVisible}

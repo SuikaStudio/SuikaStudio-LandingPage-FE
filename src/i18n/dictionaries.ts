@@ -64,6 +64,91 @@ export interface Dictionary {
     socialsTitle: string;
     rights: string;
     studioTag: string;
+    brandGuidelines: string;
+    privacyPolicy: string;
+    termsOfService: string;
+    studioTitle: string;
+  };
+  brandPage: {
+    tag: string;
+    title: string;
+    intro: string;
+    version: string;
+    downloadCta: string;
+    tocLabel: string;
+    doLabel: string;
+    dontLabel: string;
+    sections: Record<'logo' | 'colors' | 'typography' | 'naming' | 'applications' | 'downloads', string>;
+    logo: {
+      anatomyTitle: string;
+      anatomyDesc: string;
+      logogram: string;
+      wordmark: string;
+      lockupsTitle: string;
+      lockups: Record<'horizontal' | 'vertical' | 'logogram', { title: string; desc: string }>;
+      clearSpaceTitle: string;
+      clearSpaceDesc: string;
+      minSizeTitle: string;
+      minSizeDesc: string;
+      backgroundsTitle: string;
+      backgroundsDesc: string;
+      contrastLabel: string;
+      dontsTitle: string;
+      donts: string[];
+      logogramDontsTitle: string;
+      logogramDontsDesc: string;
+      logogramDonts: string[];
+      cobrandTitle: string;
+      cobrandDesc: string;
+      partnerLogo: string;
+      cobrandDos: string[];
+      cobrandDonts: string[];
+      cobrandUnit: string;
+      cobrandHeight: string;
+    };
+    colors: {
+      logoTitle: string;
+      logoDesc: string;
+      uiTitle: string;
+      uiDesc: string;
+      copy: string;
+      copied: string;
+    };
+    typography: {
+      logoTitle: string;
+      logoDesc: string;
+      fontCredit: string;
+      uiTitle: string;
+      uiDesc: string;
+      sample: string;
+      charsetTitle: string;
+      charsetDesc: string;
+      weightsTitle: string;
+      weightsDesc: string;
+      weightRegular: string;
+      weightHeading: string;
+      hierarchyTitle: string;
+      hierarchyDesc: string;
+      hierarchySample: { tag: string; title: string; body: string; cta: string };
+      dontsTitle: string;
+      donts: string[];
+    };
+    naming: {
+      desc: string;
+      notes: string[];
+    };
+    applications: {
+      desc: string;
+      /** Alt text for each photo; the gallery itself has no captions. */
+      photos: Record<'billboard' | 'posters' | 'sticker' | 'cobrand' | 'tote' | 'shirt' | 'keychain', string>;
+    };
+    downloads: {
+      desc: string;
+      download: string;
+      onLight: string;
+      onDark: string;
+      moreFormats: string;
+    };
   };
 }
 
@@ -102,7 +187,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       fakeSaldo: {
         tag: "02 / WEBSITE",
         title: "Fake Saldo",
-        desc: "Fake Saldo - sebuah generator untuk membuat tampilan saldo dan transaksi palsu yang kami rancang untuk keseruan dan membantu teman yang dipinjami duit terus. Fake Saldo berjalan 100% di sisi klien (client-side) tanpa menyimpan dan melacak data pengguna.",
+        desc: "Fake Saldo - sebuah generator untuk membuat tampilan saldo dan transaksi palsu yang kami rancang untuk keseruan dan membantu teman yang dipinjami duit terus. Data yang kamu isi hanya diproses sesaat di server untuk membuat tampilan, lalu dibuang, tanpa disimpan atau dilacak.",
         openBtn: "Lihat Selengkapnya",
       },
     },
@@ -163,6 +248,179 @@ export const dictionaries: Record<Locale, Dictionary> = {
       socialsTitle: "Sosial & Komunitas",
       rights: "Hak cipta dilindungi.",
       studioTag: "Suika Studio • suikastd.dev",
+      brandGuidelines: "Panduan Brand",
+      privacyPolicy: "Kebijakan Privasi",
+      termsOfService: "Ketentuan Layanan",
+      studioTitle: "Studio",
+    },
+    brandPage: {
+      tag: "Brand Guidelines",
+      title: "Panduan Brand Suika Studio",
+      intro:
+        "Cara memakai logo, warna, tipografi, dan nama Suika Studio dengan benar. Panduan ini untuk kolaborator, partner, media, dan siapa pun yang menampilkan identitas kami.",
+      version: "v1 · Desember 2026",
+      downloadCta: "Unduh aset",
+      tocLabel: "Daftar isi",
+      doLabel: "Benar",
+      dontLabel: "Jangan",
+      sections: {
+        logo: "Logo",
+        colors: "Warna",
+        typography: "Tipografi",
+        naming: "Penulisan Nama",
+        applications: "Contoh Penerapan",
+        downloads: "Unduh Aset",
+      },
+      logo: {
+        anatomyTitle: "Anatomi logo",
+        anatomyDesc:
+          "Logo Suika Studio terdiri dari dua bagian: logogram semangka bergaya crayon dan wordmark tulisan tangan. Keduanya selalu dipakai bersama, kecuali di ruang yang sangat kecil.",
+        logogram: "Logogram",
+        wordmark: "Wordmark",
+        lockupsTitle: "Lockup",
+        lockups: {
+          horizontal: {
+            title: "Horizontal",
+            desc: "Versi utama. Pakai ini hampir di semua tempat: website, header, banner, dan materi promosi.",
+          },
+          vertical: {
+            title: "Vertikal",
+            desc: "Untuk ruang yang tinggi atau sempit, seperti poster portrait dan stiker.",
+          },
+          logogram: {
+            title: "Logogram",
+            desc: "Untuk avatar, favicon, dan ruang yang terlalu kecil untuk wordmark.",
+          },
+        },
+        clearSpaceTitle: "Ruang kosong",
+        clearSpaceDesc:
+          "Sisakan ruang kosong minimal 25% dari tinggi logogram di setiap sisi logo. Jangan ada teks, gambar, atau tepi layout di area ini.",
+        minSizeTitle: "Ukuran minimum",
+        minSizeDesc:
+          "Di bawah ukuran ini tekstur crayon dan mata semangka tidak lagi terbaca. Lockup horizontal minimal 120px lebar, logogram minimal 24px.",
+        backgroundsTitle: "Latar & kontras",
+        backgroundsDesc:
+          "Pakai versi teks gelap di latar terang dan versi teks putih di latar gelap. Angka di setiap kotak adalah rasio kontras wordmark terhadap latarnya.",
+        contrastLabel: "Kontras",
+        dontsTitle: "Hal yang tidak boleh",
+        donts: [
+          "Jangan memutar logo.",
+          "Jangan menarik atau memampatkan logo.",
+          "Jangan mengganti warna logo.",
+          "Jangan menambahkan bayangan atau efek.",
+          "Jangan memasukkan logo ke dalam bentuk.",
+          "Jangan memakai logo di latar dengan kontras rendah.",
+          "Jangan menukar posisi logogram dan wordmark.",
+          "Jangan mengetik ulang wordmark dengan font lain.",
+          "Jangan mengubah perbandingan ukuran logogram dan wordmark.",
+          "Jangan memotong logo.",
+          "Jangan menaruh logo di latar yang ramai.",
+          "Jangan membuat logo transparan.",
+        ],
+        logogramDontsTitle: "Hal yang tidak boleh pada logogram",
+        logogramDontsDesc:
+          "Logogram semangka sering dipakai sendiri, misalnya sebagai avatar atau favicon. Aturannya sama ketatnya dengan logo lengkap.",
+        logogramDonts: [
+          "Jangan memutar logogram.",
+          "Jangan mencerminkan logogram.",
+          "Jangan menarik atau memampatkan logogram.",
+          "Jangan mengganti warna logogram.",
+          "Jangan menambahkan efek seperti glow atau bayangan.",
+          "Jangan memotong logogram.",
+          "Jangan mengubahnya jadi siluet satu warna.",
+          "Jangan memakai logogram sebagai pengganti huruf.",
+        ],
+        cobrandTitle: "Logo bersama partner",
+        cobrandDesc:
+          "Saat tampil bersama partner, pakai logogram semangka sebagai patokan: jarak antara kedua logo minimal selebar setengah logogram pada ukuran yang dipakai. Samakan tinggi kedua logo, jangan tambahkan pemisah apa pun, dan pakai logo partner apa adanya.",
+        partnerLogo: "Logo Partner",
+        cobrandDos: [
+          "Jarak minimal setengah logogram, tinggi kedua logo sama.",
+          "Aturan yang sama di latar gelap, dengan versi logo putih.",
+        ],
+        cobrandDonts: [
+          "Jangan membuat ukuran kedua logo tidak seimbang.",
+          "Jangan menaruh logo lebih rapat dari setengah logogram.",
+          "Jangan mewarnai ulang logo partner agar serasi.",
+          "Jangan menambahkan garis, tanda ×, atau elemen lain di antara logo.",
+        ],
+        cobrandUnit: "½ logogram",
+        cobrandHeight: "Tinggi sama",
+      },
+      colors: {
+        logoTitle: "Warna logo",
+        logoDesc:
+          "Diambil langsung dari logo. Khusus untuk logo dan ilustrasi, bukan untuk warna antarmuka.",
+        uiTitle: "Warna antarmuka",
+        uiDesc:
+          "Palet monokrom yang dipakai di website, dengan Hijau Suika sebagai satu-satunya aksen. Brand Text adalah versi hijau yang lebih gelap untuk teks di latar terang.",
+        copy: "Salin",
+        copied: "Tersalin",
+      },
+      typography: {
+        logoTitle: "Lettering logo",
+        logoDesc:
+          "Wordmark memakai gaya tulisan crayon dari font DK Cool Crayon. Font ini hanya muncul di dalam logo. Jangan mengetik ulang nama Suika Studio dengan font ini; selalu pakai file logo.",
+        fontCredit: "DK Cool Crayon oleh Hanoded Fonts (David Kerkhoff)",
+        uiTitle: "Font antarmuka",
+        uiDesc:
+          "Geist Sans untuk semua teks di website, dengan weight 450 untuk heading. Geist Mono untuk label dan kode.",
+        sample: "Studio developer kreatif",
+        charsetTitle: "Karakter",
+        charsetDesc: "Geist Sans untuk teks, Geist Mono untuk label, angka teknis, dan kode.",
+        weightsTitle: "Ketebalan",
+        weightsDesc:
+          "Cukup dua ketebalan. Hierarki dibangun dari ukuran dan warna, bukan dari teks tebal.",
+        weightRegular: "Regular 400 · teks isi",
+        weightHeading: "Heading 450 · judul",
+        hierarchyTitle: "Hierarki",
+        hierarchyDesc:
+          "Urutan yang dipakai di seluruh website: label mono kecil, heading, paragraf, lalu tombol.",
+        hierarchySample: {
+          tag: "Proyek Unggulan",
+          title: "Karya yang dipakai banyak orang",
+          body: "Eksperimen kami di web, IoT, infrastruktur, dan bot, dibuat terbuka untuk komunitas.",
+          cta: "Lihat karya",
+        },
+        dontsTitle: "Hal yang tidak boleh",
+        donts: [
+          "Jangan memakai heading bold.",
+          "Jangan mencampur banyak jenis font.",
+          "Jangan menulis paragraf dengan huruf kapital semua.",
+          "Jangan memakai warna teks berkontras rendah.",
+          "Jangan menarik atau memiringkan teks.",
+          "Jangan memakai hijau untuk paragraf panjang.",
+        ],
+      },
+      naming: {
+        desc:
+          "Saat logo tidak dipakai, tulis nama kami sebagai dua kata dengan huruf kapital di awal setiap kata.",
+        notes: [
+          "Nama produk ditulis sama: Suika Bot, Fake Saldo.",
+          "Domain selalu huruf kecil: suikastd.dev.",
+          "Huruf kapital semua hanya boleh di label kecil bergaya mono.",
+        ],
+      },
+      applications: {
+        desc:
+          "Gambaran logo di berbagai media. Pakai sebagai acuan posisi, ukuran, dan pilihan versi terang atau gelap.",
+        photos: {
+          billboard: "Papan iklan digital Suika Studio di tepi jalan kota saat senja",
+          posters: "Deretan poster logo vertikal Suika Studio di dinding papan kayu",
+          sticker: "Stiker logogram semangka di laptop seseorang yang bekerja di kafe",
+          cobrand: "Logo Suika Studio berdampingan dengan logo HUT ke-80 Republik Indonesia di atas foto keyboard",
+          tote: "Tas kanvas dengan logo horizontal Suika Studio di atas meja kayu",
+          shirt: "Orang berjalan di jalan kota memakai kaos hitam dengan logo Suika Studio di dada",
+          keychain: "Tumpukan gantungan kunci akrilik bergambar logo Suika Studio",
+        },
+      },
+      downloads: {
+        desc: "Semua file berformat PNG dengan latar transparan.",
+        download: "Unduh",
+        onLight: "Untuk latar terang",
+        onDark: "Untuk latar gelap",
+        moreFormats: "Butuh format lain seperti SVG atau PDF? Hubungi kami lewat GitHub atau Instagram.",
+      },
     },
   },
   en: {
@@ -199,7 +457,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       fakeSaldo: {
         tag: "02 / WEBSITE",
         title: "Fake Saldo",
-        desc: "Fake Saldo - a web interface simulator for generating fake balance and transaction displays, designed for fun and to assist friends who are always borrowing money. Fake Saldo runs entirely client-side in your browser without storing or tracking user data.",
+        desc: "Fake Saldo - a web interface simulator for generating fake balance and transaction displays, designed for fun and to assist friends who are always borrowing money. What you enter is only processed briefly on our server to build the display, then discarded, never stored or tracked.",
         openBtn: "Visit Project Page",
       },
     },
@@ -259,6 +517,179 @@ export const dictionaries: Record<Locale, Dictionary> = {
       socialsTitle: "Social & Community",
       rights: "All rights reserved.",
       studioTag: "Suika Studio • suikastd.dev",
+      brandGuidelines: "Brand Guidelines",
+      privacyPolicy: "Privacy Policy",
+      termsOfService: "Terms of Service",
+      studioTitle: "Studio",
+    },
+    brandPage: {
+      tag: "Brand Guidelines",
+      title: "Suika Studio Brand Guidelines",
+      intro:
+        "How to use the Suika Studio logo, colors, typography, and name correctly. This guide is for collaborators, partners, press, and anyone showing our identity.",
+      version: "v1 · December 2026",
+      downloadCta: "Download assets",
+      tocLabel: "Contents",
+      doLabel: "Do",
+      dontLabel: "Don't",
+      sections: {
+        logo: "Logo",
+        colors: "Colors",
+        typography: "Typography",
+        naming: "Naming",
+        applications: "Applications",
+        downloads: "Downloads",
+      },
+      logo: {
+        anatomyTitle: "Logo anatomy",
+        anatomyDesc:
+          "The Suika Studio logo has two parts: a crayon-style watermelon logogram and a handwritten wordmark. Always use them together, except in very small spaces.",
+        logogram: "Logogram",
+        wordmark: "Wordmark",
+        lockupsTitle: "Lockups",
+        lockups: {
+          horizontal: {
+            title: "Horizontal",
+            desc: "The primary version. Use it almost everywhere: websites, headers, banners, and promotional material.",
+          },
+          vertical: {
+            title: "Vertical",
+            desc: "For tall or narrow spaces, such as portrait posters and stickers.",
+          },
+          logogram: {
+            title: "Logogram",
+            desc: "For avatars, favicons, and spaces too small for the wordmark.",
+          },
+        },
+        clearSpaceTitle: "Clear space",
+        clearSpaceDesc:
+          "Keep at least 25% of the logogram height as empty space on every side of the logo. No text, images, or layout edges inside this area.",
+        minSizeTitle: "Minimum size",
+        minSizeDesc:
+          "Below these sizes the crayon texture and the watermelon's eyes stop reading. The horizontal lockup is at least 120px wide, the logogram at least 24px.",
+        backgroundsTitle: "Backgrounds & contrast",
+        backgroundsDesc:
+          "Use the dark-text version on light backgrounds and the white-text version on dark backgrounds. Each number is the contrast ratio between the wordmark and its background.",
+        contrastLabel: "Contrast",
+        dontsTitle: "Don'ts",
+        donts: [
+          "Don't rotate the logo.",
+          "Don't stretch or squash the logo.",
+          "Don't change the logo colors.",
+          "Don't add shadows or effects.",
+          "Don't place the logo inside a shape.",
+          "Don't use the logo on low-contrast backgrounds.",
+          "Don't swap the logogram and the wordmark.",
+          "Don't retype the wordmark in another font.",
+          "Don't change the size ratio between logogram and wordmark.",
+          "Don't crop the logo.",
+          "Don't place the logo on a busy background.",
+          "Don't make the logo transparent.",
+        ],
+        logogramDontsTitle: "Things to avoid with the logogram",
+        logogramDontsDesc:
+          "The watermelon logogram often appears on its own, for example as an avatar or favicon. It follows the same strict rules as the full logo.",
+        logogramDonts: [
+          "Don't rotate the logogram.",
+          "Don't mirror the logogram.",
+          "Don't stretch or squash the logogram.",
+          "Don't change its colors.",
+          "Don't add effects like glows or shadows.",
+          "Don't crop the logogram.",
+          "Don't turn it into a one-color silhouette.",
+          "Don't use the logogram in place of a letter.",
+        ],
+        cobrandTitle: "Co-branding with partners",
+        cobrandDesc:
+          "When appearing with a partner, use the watermelon logogram as the measure: the space between the two logos is at least half a logogram wide at the size in use. Match the height of both logos, add no separators, and use the partner's logo as is.",
+        partnerLogo: "Partner Logo",
+        cobrandDos: [
+          "At least half a logogram of space, both logos the same height.",
+          "The same rule on dark backgrounds, with the white logo.",
+        ],
+        cobrandDonts: [
+          "Don't make the two logos unequal in size.",
+          "Don't place the logos closer than half a logogram.",
+          "Don't recolor the partner's logo to match ours.",
+          "Don't add lines, an ×, or anything else between the logos.",
+        ],
+        cobrandUnit: "½ logogram",
+        cobrandHeight: "Equal height",
+      },
+      colors: {
+        logoTitle: "Logo colors",
+        logoDesc:
+          "Sampled directly from the logo. Reserved for the logo and illustrations, not for interface colors.",
+        uiTitle: "Interface colors",
+        uiDesc:
+          "The monochrome palette used across the website, with Hijau Suika as the only accent. Brand Text is a darker green for text on light backgrounds.",
+        copy: "Copy",
+        copied: "Copied",
+      },
+      typography: {
+        logoTitle: "Logo lettering",
+        logoDesc:
+          "The wordmark uses the crayon lettering of the DK Cool Crayon font. This font only appears inside the logo. Never retype the Suika Studio name in it; always use the logo files.",
+        fontCredit: "DK Cool Crayon by Hanoded Fonts (David Kerkhoff)",
+        uiTitle: "Interface fonts",
+        uiDesc:
+          "Geist Sans for all website text, with weight 450 for headings. Geist Mono for labels and code.",
+        sample: "A creative developer studio",
+        charsetTitle: "Characters",
+        charsetDesc: "Geist Sans for text, Geist Mono for labels, technical numbers, and code.",
+        weightsTitle: "Weights",
+        weightsDesc:
+          "Two weights are enough. Build hierarchy with size and color, not bold text.",
+        weightRegular: "Regular 400 · body text",
+        weightHeading: "Heading 450 · headings",
+        hierarchyTitle: "Hierarchy",
+        hierarchyDesc:
+          "The order used across the website: a small mono label, a heading, a paragraph, then a button.",
+        hierarchySample: {
+          tag: "Featured Projects",
+          title: "Work that people actually use",
+          body: "Our experiments across web, IoT, infrastructure, and bots, built in the open for the community.",
+          cta: "See our work",
+        },
+        dontsTitle: "Things to avoid",
+        donts: [
+          "Don't set headings in bold.",
+          "Don't mix many typefaces.",
+          "Don't set paragraphs in all caps.",
+          "Don't use low-contrast text colors.",
+          "Don't stretch or slant text.",
+          "Don't use green for long paragraphs.",
+        ],
+      },
+      naming: {
+        desc:
+          "When the logo isn't used, write our name as two words, each starting with a capital letter.",
+        notes: [
+          "Product names follow the same rule: Suika Bot, Fake Saldo.",
+          "The domain is always lowercase: suikastd.dev.",
+          "All caps is only allowed in small mono-style labels.",
+        ],
+      },
+      applications: {
+        desc:
+          "How the logo looks across different media. Use these as a reference for placement, size, and light or dark versions.",
+        photos: {
+          billboard: "Suika Studio digital billboard by a city road at dusk",
+          posters: "A row of vertical Suika Studio logo posters on a wooden hoarding",
+          sticker: "Watermelon logogram sticker on the laptop of someone working in a cafe",
+          cobrand: "Suika Studio logo next to the logo for Indonesia's 80th Independence Day, over a keyboard photo",
+          tote: "Canvas tote bag with the horizontal Suika Studio logo on a wooden table",
+          shirt: "Person walking down a city street in a black tee with the Suika Studio logo on the chest",
+          keychain: "A pile of acrylic keychains with the Suika Studio logo",
+        },
+      },
+      downloads: {
+        desc: "All files are PNG with a transparent background.",
+        download: "Download",
+        onLight: "For light backgrounds",
+        onDark: "For dark backgrounds",
+        moreFormats: "Need another format such as SVG or PDF? Reach us on GitHub or Instagram.",
+      },
     },
   },
 };
