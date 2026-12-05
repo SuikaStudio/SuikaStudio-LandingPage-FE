@@ -179,7 +179,7 @@ const jsonLd = {
         priceCurrency: 'USD',
       },
       description:
-        'A client-side web interface simulator for generating fake balance and transaction displays for fun without storing or tracking user data.',
+        'A web interface simulator for generating fake balance and transaction displays for fun. Input is processed briefly on the server and never stored or tracked.',
       author: {
         '@id': `${siteConfig.url}/#organization`,
       },
@@ -217,7 +217,7 @@ const jsonLd = {
           name: 'Apakah data saya aman saat menggunakan Fake Saldo atau Suika Bot?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sangat aman. Fake Saldo berjalan 100% di sisi klien (client-side) langsung di browser tanpa menyimpan atau melacak data pengguna di server. Suika Bot juga dirancang dengan mengutamakan privasi serta keamanan interaksi di grup maupun chat WhatsApp.',
+            text: 'Fake Saldo tidak menyimpan data apa pun: data yang kamu isi hanya diproses sesaat di server lalu dibuang. Suika Bot hanya menyimpan data yang dibutuhkan fiturnya, yaitu feedback, donasi, dan riwayat percakapan AI. Rinciannya ada di Kebijakan Privasi: https://suikastd.dev/privacy-policy',
           },
         },
         {
