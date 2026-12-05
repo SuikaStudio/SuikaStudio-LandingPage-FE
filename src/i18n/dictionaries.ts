@@ -65,6 +65,9 @@ export interface Dictionary {
     rights: string;
     studioTag: string;
     brandGuidelines: string;
+    privacyPolicy: string;
+    termsOfService: string;
+    studioTitle: string;
   };
   brandPage: {
     tag: string;
@@ -184,7 +187,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       fakeSaldo: {
         tag: "02 / WEBSITE",
         title: "Fake Saldo",
-        desc: "Fake Saldo - sebuah generator untuk membuat tampilan saldo dan transaksi palsu yang kami rancang untuk keseruan dan membantu teman yang dipinjami duit terus. Fake Saldo berjalan 100% di sisi klien (client-side) tanpa menyimpan dan melacak data pengguna.",
+        desc: "Fake Saldo - sebuah generator untuk membuat tampilan saldo dan transaksi palsu yang kami rancang untuk keseruan dan membantu teman yang dipinjami duit terus. Data yang kamu isi hanya diproses sesaat di server untuk membuat tampilan, lalu dibuang, tanpa disimpan atau dilacak.",
         openBtn: "Lihat Selengkapnya",
       },
     },
@@ -246,6 +249,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       rights: "Hak cipta dilindungi.",
       studioTag: "Suika Studio • suikastd.dev",
       brandGuidelines: "Panduan Brand",
+      privacyPolicy: "Kebijakan Privasi",
+      termsOfService: "Ketentuan Layanan",
+      studioTitle: "Studio",
     },
     brandPage: {
       tag: "Brand Guidelines",
@@ -451,7 +457,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       fakeSaldo: {
         tag: "02 / WEBSITE",
         title: "Fake Saldo",
-        desc: "Fake Saldo - a web interface simulator for generating fake balance and transaction displays, designed for fun and to assist friends who are always borrowing money. Fake Saldo runs entirely client-side in your browser without storing or tracking user data.",
+        desc: "Fake Saldo - a web interface simulator for generating fake balance and transaction displays, designed for fun and to assist friends who are always borrowing money. What you enter is only processed briefly on our server to build the display, then discarded, never stored or tracked.",
         openBtn: "Visit Project Page",
       },
     },
@@ -512,6 +518,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       rights: "All rights reserved.",
       studioTag: "Suika Studio • suikastd.dev",
       brandGuidelines: "Brand Guidelines",
+      privacyPolicy: "Privacy Policy",
+      termsOfService: "Terms of Service",
+      studioTitle: "Studio",
     },
     brandPage: {
       tag: "Brand Guidelines",

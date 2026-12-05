@@ -75,91 +75,83 @@ export function Footer() {
     <footer className="w-full overflow-x-clip border-t border-line bg-surface transition-colors">
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-28 2xl:px-36 pt-16 sm:pt-24 pb-12 sm:pb-16">
         {/* Top Row: Tagline on Left, Navigation Columns on Right */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16">
-          {/* Left: Studio Tagline / Description */}
-          <div className="md:col-span-6 lg:col-span-6 max-w-md">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 xl:gap-16">
+          <div className="xl:col-span-5 max-w-md">
             <p className="text-base sm:text-xl font-heading tracking-tight text-fg leading-relaxed">
               {f.description}
             </p>
           </div>
 
-          {/* Right Col 1: Projects */}
-          <div className="md:col-span-3 lg:col-start-8 lg:col-span-2">
-            <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
-              {f.projectsTitle}
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
-              <li>
-                <a
-                  href={siteConfig.links.botInvite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-fg transition-colors"
-                >
-                  Suika Bot
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.links.fakeSaldo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-fg transition-colors"
-                >
-                  Fake Saldo
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Right Col 2: Social & Community */}
-          <div className="md:col-span-3 lg:col-span-3">
-            <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
-              {f.socialsTitle}
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
-              <li>
-                <a
-                  href={siteConfig.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-fg transition-colors"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.links.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-brand-fg transition-colors"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.links.tiktok}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-fg transition-colors"
-                >
-                  TikTok
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.links.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-brand-fg transition-colors"
-                >
-                  Facebook
-                </a>
-              </li>
-            </ul>
-          </div>
+          <nav
+            className="xl:col-start-7 xl:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-12 max-w-2xl xl:max-w-none"
+          >
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
+                {f.projectsTitle}
+              </h4>
+              <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
+                <li>
+                  <a href={siteConfig.links.botInvite} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
+                    Suika Bot
+                  </a>
+                </li>
+                <li>
+                  <a href={siteConfig.links.fakeSaldo} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
+                    Fake Saldo
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
+                {f.socialsTitle}
+              </h4>
+              <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
+                <li>
+                  <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
+                    Instagram
+                  </a>
+                </li>
+                <li>
+                  <a href={siteConfig.links.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
+                    TikTok
+                  </a>
+                </li>
+                <li>
+                  <a href={siteConfig.links.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
+                    Facebook
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
+                {f.studioTitle}
+              </h4>
+              <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
+                <li>
+                  <Link href="/brand-guidelines" className="hover:text-fg transition-colors">
+                    {f.brandGuidelines}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy-policy" className="hover:text-fg transition-colors">
+                    {f.privacyPolicy}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms-of-service" className="hover:text-fg transition-colors">
+                    {f.termsOfService}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </nav>
         </div>
 
         {/* Centerpiece: Giant Edge-to-Edge "Suika Studio" + Justified "Developers" */}
@@ -171,8 +163,8 @@ export function Footer() {
           />
         </div>
 
-        {/* Bottom Bar: Logo & Copyright on Left, Quick Links on Right */}
-        <div className="pt-8 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-muted">
+        {/* Bottom Bar: Logo & Copyright */}
+        <div className="pt-8 border-t border-line flex items-center justify-center sm:justify-start text-xs text-muted">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
             <Link href="/" className="inline-flex items-center group">
               <Image
@@ -197,41 +189,6 @@ export function Footer() {
               © {currentYear} {siteConfig.name}.{" "}
               {f.rights}
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 font-medium text-xs text-muted">
-            <Link
-              href="/#showcase"
-              className="hover:text-fg transition-colors"
-            >
-              {t.nav.showcase}
-            </Link>
-            <Link
-              href="/#about"
-              className="hover:text-fg transition-colors"
-            >
-              {t.nav.about}
-            </Link>
-            <Link
-              href="/#faq"
-              className="hover:text-fg transition-colors"
-            >
-              {t.nav.faq}
-            </Link>
-            <Link
-              href="/brand-guidelines"
-              className="hover:text-fg transition-colors"
-            >
-              {f.brandGuidelines}
-            </Link>
-            <a
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-fg transition-colors"
-            >
-              GitHub
-            </a>
           </div>
         </div>
       </div>
