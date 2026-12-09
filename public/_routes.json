@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/privacy-policy", "/terms-of-service", "/brand-guidelines"],
+  "exclude": []
+}
