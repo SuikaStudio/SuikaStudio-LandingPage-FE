@@ -949,3 +949,12 @@ src/app/
 - Versi Indonesia: halaman `src/app/(id)/id/404/page.tsx` menghasilkan `out/id/404.html`. Cloudflare Pages memakai `404.html` terdekat di folder induk, jadi URL yang tidak ada di bawah `/id/...` mendapat 404 berbahasa Indonesia (status tetap 404). Halaman ini `noindex` dan tidak masuk sitemap.
 - Konten: label kecil "404" (mono, muted), heading H2 weight 450, satu kalimat muted, tombol primer pill (kembali ke beranda bahasa yang sama) dan tombol sekunder pill (beranda bahasa lain, ditandai `lang`). Tanpa shadow, spacing kelipatan 8, tanpa warna baru.
 - Teks diambil dari `dictionaries.ts` (`notFound`), bukan di-hardcode.
+
+## 16.3 Audit Lighthouse staging (2026-12-10)
+- Ukur ulang (mobile, 3× masing-masing): staging 77–83, production 79–93. Angka naik-turun antar run; DevTools di browser sehari-hari (ekstensi, tab lain) biasanya lebih rendah lagi. FCP/LCP staging ~1,1 s vs production ~2,0–2,8 s; CLS 0.
+- SEO 69 di staging = header `X-Robots-Tag: noindex` otomatis dari Cloudflare untuk URL preview (`*.pages.dev`). Disengaja, tidak diubah. Production 100.
+- TBT (0,7–1,1 s) dari chunk framework React/Next (~230 KB) yang dieksekusi setelah FCP di CPU yang di-throttle 4×; lihat 15.5. Tidak diubah di sini.
+- Diperbaiki:
+  1. Ikon SVG (`Icons.tsx`) memakai `role="img"` tanpa label → ikon dekoratif (tautannya sudah punya teks/aria-label): `aria-hidden="true"`, tanpa `role`. Ini juga yang membuat "Agentic browsing: accessibility tree" gagal.
+  2. Kartu gambar proyek: `aria-label` "Visit Page: Suika Bot" tidak memuat teks yang terlihat di HP ("Zoom"). Label jadi "Visit Page / Zoom: Suika Bot" sesuai dua perilakunya (desktop membuka situs, layar sentuh memperbesar gambar).
+  3. Thumbnail proyek 960px ditampilkan ~600px di HP. Tambah varian `-720.webp` dan `srcset` (720w/960w) dengan `sizes` yang sama: HP DPR 1,75–2 (lebar tampil ~660–720 px perangkat) mengunduh yang 720, layar DPR 3 dan desktop tetap 960. Varian 640 terlalu kecil sehingga browser tetap memilih 960.

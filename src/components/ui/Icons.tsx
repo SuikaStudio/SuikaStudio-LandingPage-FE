@@ -1,7 +1,8 @@
 export function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
@@ -22,7 +23,8 @@ export function InstagramIcon({
 }) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
@@ -35,7 +37,8 @@ export function InstagramIcon({
 export function TikTokIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
@@ -52,7 +55,8 @@ export function FacebookIcon({
 }) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}

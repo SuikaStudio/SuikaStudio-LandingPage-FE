@@ -270,7 +270,8 @@ function ProjectImageWithCursor({
       role="button"
       tabIndex={0}
       data-cursor-label={visitLabel}
-      aria-label={`${visitLabel}: ${title}`}
+      // Names both actions so the label holds the visible text on every screen: desktop opens the site, touch zooms (design.md 16.3).
+      aria-label={`${visitLabel} / ${zoomLabel}: ${title}`}
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -283,12 +284,18 @@ function ProjectImageWithCursor({
       }}
       className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-grey-1200 cursor-zoom-in lg:cursor-none"
     >
-      <Image
+      {/* Plain <img>: with `images.unoptimized` next/image emits no srcset, so phones would get the 960px file (design.md 16.3). */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src={imageSrc}
-        alt={`${title} Preview`}
-        fill
+        srcSet={`${imageSrc.replace("-960.", "-720.")} 720w, ${imageSrc} 960w`}
         sizes="(max-width: 1024px) 92vw, 55vw"
-        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        alt={`${title} Preview`}
+        width={960}
+        height={600}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
       />
 
       {/* Desktop Floating "Visit Page" Pill — Moves freely & clips naturally inside overflow-hidden image frame */}
