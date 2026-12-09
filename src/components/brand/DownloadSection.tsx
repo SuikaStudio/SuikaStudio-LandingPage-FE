@@ -1,13 +1,12 @@
-'use client';
-
 import { Download } from 'lucide-react';
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 import { logoDownloads } from '@/data/brand';
 import { BrandSection } from './BrandSection';
 import { LogoImage } from './LogoImage';
 
-export function DownloadSection() {
-  const { t } = useLanguage();
+export function DownloadSection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const d = b.downloads;
 

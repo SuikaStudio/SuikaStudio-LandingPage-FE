@@ -1,12 +1,11 @@
-'use client';
-
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 import { logoColors, uiColors } from '@/data/brand';
 import { BrandBlock, BrandSection } from './BrandSection';
 import { ColorSwatch } from './ColorSwatch';
 
-export function ColorSection() {
-  const { t } = useLanguage();
+export function ColorSection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const c = b.colors;
 

@@ -1,7 +1,6 @@
-'use client';
-
 import { ArrowRight } from 'lucide-react';
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 import { BrandBlock } from './BrandSection';
 import { UsageCard } from './UsageCard';
 
@@ -13,8 +12,8 @@ const FONTS = [
 const MIXED_FONTS = ['font-serif italic', 'font-mono', 'font-bold uppercase'];
 
 /** Charset, weights, hierarchy and type don'ts, rendered after the UI font specimen. */
-export function TypographyExtras() {
-  const { t } = useLanguage();
+export function TypographyExtras({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const ty = b.typography;
   const h = ty.hierarchySample;

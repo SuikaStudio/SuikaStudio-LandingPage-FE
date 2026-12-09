@@ -1,10 +1,9 @@
-'use client';
-
 import { ArrowDown } from 'lucide-react';
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 
-export function BrandHeader() {
-  const { t } = useLanguage();
+export function BrandHeader({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
 
   return (

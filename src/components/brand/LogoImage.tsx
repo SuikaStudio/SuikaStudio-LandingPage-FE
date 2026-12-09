@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import { logoFiles, type LogoTone } from '@/data/brand';
+import { logoDisplayFiles, type LogoTone } from '@/data/brand';
 
 const SIZES = {
   horizontal: { light: [512, 197], dark: [512, 199] },
@@ -17,7 +17,7 @@ interface LogoImageProps {
 }
 
 export function LogoImage({ kind = 'horizontal', tone = 'light', className = '', style, alt = 'Suika Studio' }: LogoImageProps) {
-  const src = kind === 'logogram' ? logoFiles.logogram : logoFiles[kind][tone];
+  const src = kind === 'logogram' ? logoDisplayFiles.logogram : logoDisplayFiles[kind][tone];
   const [width, height] = SIZES[kind][tone];
 
   return <Image src={src} alt={alt} width={width} height={height} className={`select-none ${className}`} style={style} draggable={false} />;

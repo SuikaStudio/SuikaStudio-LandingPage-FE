@@ -1,15 +1,14 @@
-'use client';
-
 import Image from 'next/image';
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 import { APPLICATIONS } from '@/data/brand';
 import { BrandSection } from './BrandSection';
 
 /** Full-width photos; the rest pair up in two columns between them (wide, 2, wide, 2, wide). */
 const WIDE = new Set<string>(['billboard', 'cobrand', 'keychain']);
 
-export function ApplicationsSection() {
-  const { t } = useLanguage();
+export function ApplicationsSection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const a = b.applications;
 

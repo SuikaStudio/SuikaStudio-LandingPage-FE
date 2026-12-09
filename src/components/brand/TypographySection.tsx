@@ -1,9 +1,8 @@
-'use client';
-
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
-import { useLanguage } from '@/i18n/LanguageContext';
-import { fontCreditUrl, logoFiles } from '@/data/brand';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
+import { fontCreditUrl, logoDisplayFiles } from '@/data/brand';
 import { BrandBlock, BrandSection } from './BrandSection';
 import { TypographyExtras } from './TypographyExtras';
 
@@ -14,8 +13,8 @@ const SPECIMENS = [
   { label: 'Body', spec: '17.5px / 1.45 / 400', className: 'text-base sm:text-body', body: true },
 ] as const;
 
-export function TypographySection() {
-  const { t } = useLanguage();
+export function TypographySection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const ty = b.typography;
 
@@ -30,7 +29,7 @@ export function TypographySection() {
             >
               {/* Wordmark crop: the right 300px of the 512px horizontal lockup. */}
               <Image
-                src={logoFiles.horizontal[tone]}
+                src={logoDisplayFiles.horizontal[tone]}
                 alt="Suika Studio wordmark"
                 width={512}
                 height={tone === 'light' ? 197 : 199}
@@ -72,7 +71,7 @@ export function TypographySection() {
         </div>
       </BrandBlock>
 
-      <TypographyExtras />
+      <TypographyExtras locale={locale} />
     </BrandSection>
   );
 }
