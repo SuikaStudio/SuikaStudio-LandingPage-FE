@@ -21,6 +21,6 @@ export type TermsSectionId = (typeof TERMS_SECTIONS)[number];
 
 export const termsMeta: LegalMeta = {
   effective: '2027-01-01',
-  updated: '2026-12-05',
+  updated: '2026-12-09',
   email: 'support@suikastd.dev',
 };

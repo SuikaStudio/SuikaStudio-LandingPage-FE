@@ -47,7 +47,7 @@ export const products: ProductItem[] = [
   },
   {
     id: 'fake-saldo',
-    name: 'Fake Saldo',
+    name: 'Fekk Saldo',
     tagline: {
       id: 'Simulator tampilan transaksi & mockup saldo digital.',
       en: 'Digital balance & transaction interface mockup simulator.',

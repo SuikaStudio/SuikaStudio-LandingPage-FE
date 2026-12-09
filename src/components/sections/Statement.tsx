@@ -1,10 +1,9 @@
-"use client";
-
-import { useLanguage } from "@/i18n/LanguageContext";
+import type { Locale } from "@/types";
+import { getDictionary } from "@/i18n/getDictionary";
 import { FlowingText } from "@/components/ui/FlowingText";
 
-export function Statement() {
-  const { t } = useLanguage();
+export function Statement({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
 
   return (
     <section

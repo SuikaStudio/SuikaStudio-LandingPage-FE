@@ -1,12 +1,11 @@
-'use client';
-
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 import { namingExamples } from '@/data/brand';
 import { BrandSection } from './BrandSection';
 import { UsageCard } from './UsageCard';
 
-export function NamingSection() {
-  const { t } = useLanguage();
+export function NamingSection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const n = b.naming;
 

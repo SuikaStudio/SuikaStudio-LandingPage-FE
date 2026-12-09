@@ -6,76 +6,65 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
-import { useLanguage } from "@/i18n/LanguageContext";
+import type { Locale } from "@/types";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { siteConfig } from "@/data/siteConfig";
+import { localePath, stripLocale } from "@/i18n/locale";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageToggle } from "./LanguageToggle";
 
-export function Navbar() {
-  const { t } = useLanguage();
+/** `labels` come from the server page, so the client bundle carries no dictionary (design.md 14.4). */
+export function Navbar({ locale, labels }: { locale: Locale; labels: Dictionary["nav"] }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-  const isHome = usePathname() === "/";
+  const isHome = stripLocale(usePathname()) === "/";
+  const home = localePath(locale, "/");
 
   const navLinks = [
-    { href: "/#showcase", label: t.nav.showcase },
-    { href: "/#about", label: t.nav.about },
-    { href: "/#faq", label: t.nav.faq },
+    { href: `${home}#showcase`, label: labels.showcase },
+    { href: `${home}#about`, label: labels.about },
+    { href: `${home}#faq`, label: labels.faq },
   ];
 
-  // Active section watcher / scroll spy
+  // Scroll spy: a section is active while it crosses the band 15–45% down the viewport; none while the hero does.
+  // IntersectionObserver instead of reading rects on every scroll event, which forced a style/layout pass
+  // mid-scroll and made phones drop frames (design.md 15.3).
   useEffect(() => {
     if (!isHome) return;
     const sectionIds = ["showcase", "about", "faq"];
+    const inBand = new Set<string>();
 
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const windowHeight = window.innerHeight;
-
-      if (scrollY < 200) {
-        setActiveSection("");
-        return;
-      }
-
-      let current = "";
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (
-            rect.top <= windowHeight * 0.45 &&
-            rect.bottom >= windowHeight * 0.15
-          ) {
-            current = `/#${id}`;
-          }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) inBand.add(e.target.id);
+          else inBand.delete(e.target.id);
         }
-      }
-
-      if (current) {
-        setActiveSection(current);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    const rafId = requestAnimationFrame(handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      cancelAnimationFrame(rafId);
-    };
-  }, [isHome]);
+        // The lowest matching section wins, as before; outside every band the last value stays.
+        const current = sectionIds.filter((id) => inBand.has(id)).pop();
+        if (current) setActiveSection(`${home}#${current}`);
+        else if (inBand.has("hero")) setActiveSection("");
+      },
+      { rootMargin: "-15% 0px -55% 0px" },
+    );
+    for (const id of ["hero", ...sectionIds]) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [isHome, home]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-line bg-surface/85 backdrop-blur-md transition-colors">
       <div className="relative w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-28 2xl:px-36 flex h-16 sm:h-20 items-center justify-between">
         {/* Brand Logo (Icon Only) */}
         <Link
-          href="/"
+          href={home}
           aria-label="Suika Studio"
           className="flex items-center group shrink-0"
         >
           <Image
-            src="/brand/logo-icon.png"
+            src="/web/logo-icon-96.webp"
             alt="Suika Studio"
             width={40}
             height={40}
@@ -128,7 +117,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
+            aria-label={mobileMenuOpen ? labels.closeMenu : labels.openMenu}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-elevated text-muted hover:text-fg hover:bg-subtle transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? (

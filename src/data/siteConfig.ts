@@ -14,6 +14,11 @@ export interface SiteConfig {
     suikaBot: string;
     fakeSaldo: string;
   };
+  /** Smaller copies (960px wide) for the cards; the full-size images are kept for the zoom lightbox and structured data. */
+  projectThumbs: {
+    suikaBot: string;
+    fakeSaldo: string;
+  };
 }
 
 export const siteConfig: SiteConfig = {
@@ -31,5 +36,9 @@ export const siteConfig: SiteConfig = {
   projectImages: {
     suikaBot: "/projects/suikabot-preview.webp",
     fakeSaldo: "/projects/fekk-saldo-preview.webp",
+  },
+  projectThumbs: {
+    suikaBot: "/web/suikabot-preview-960.webp",
+    fakeSaldo: "/web/fekk-saldo-preview-960.webp",
   },
 };

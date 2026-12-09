@@ -24,7 +24,7 @@
   <p>
     <a href="https://suikastd.dev"><strong>🌐 Live Website</strong></a> •
     <a href="https://bot.suikastd.dev"><strong>🤖 Suika Bot</strong></a> •
-    <a href="https://fekk-saldo.suikastd.dev"><strong>💳 Fake Saldo</strong></a> •
+    <a href="https://fekk-saldo.suikastd.dev"><strong>💳 Fekk Saldo</strong></a> •
     <a href="https://github.com/suikastudio"><strong>💻 GitHub</strong></a>
   </p>
 
@@ -55,16 +55,16 @@ It serves as the studio's official hub: it introduces who we are, how we work to
 
 ---
 
-### 2. 💳 Fake Saldo — Web Balance & Transaction Simulator
+### 2. 💳 Fekk Saldo — Web Balance & Transaction Simulator
 > **URL:** [https://fekk-saldo.suikastd.dev](https://fekk-saldo.suikastd.dev)
 
 <p align="center">
   <a href="https://fekk-saldo.suikastd.dev">
-    <img src="./public/projects/fekk-saldo-preview.webp" alt="Fake Saldo Preview" width="85%" />
+    <img src="./public/projects/fekk-saldo-preview.webp" alt="Fekk Saldo Preview" width="85%" />
   </a>
 </p>
 
-**Fake Saldo** is a web simulator for creating fake balance and transaction history screens, made purely for fun with friends. What you enter is only processed briefly on the server to build the display, then discarded: **nothing is stored or tracked**. See the [Privacy Policy](https://suikastd.dev/privacy-policy#fekk-saldo) for details.
+**Fekk Saldo** is a web simulator for creating fake balance and transaction history screens, made purely for fun with friends. What you enter is only processed briefly on the server to build the display, then discarded: **nothing is stored or tracked**. See the [Privacy Policy](https://suikastd.dev/privacy-policy#fekk-saldo) for details.
 
 ---
 

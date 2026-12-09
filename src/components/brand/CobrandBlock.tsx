@@ -1,7 +1,6 @@
-'use client';
-
 import type { ReactNode } from 'react';
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 import type { LogoTone } from '@/data/brand';
 import { BrandBlock } from './BrandSection';
 import { LogoImage } from './LogoImage';
@@ -39,19 +38,28 @@ function PartnerLogo({
 }
 
 /** Small pair used inside the do/don't cards: 32px tall lockups, 16px (half a logogram) apart. */
-function Pair({ tone = 'light', partnerClassName = '', children }: { tone?: LogoTone; partnerClassName?: string; children?: ReactNode }) {
-  const { t } = useLanguage();
+function Pair({
+  partner,
+  tone = 'light',
+  partnerClassName = '',
+  children,
+}: {
+  partner: string;
+  tone?: LogoTone;
+  partnerClassName?: string;
+  children?: ReactNode;
+}) {
   return (
     <div className="flex items-center gap-4">
       <LogoImage tone={tone} alt="" className="h-8 w-auto shrink-0" />
       {children}
-      <PartnerLogo label={t.brandPage.logo.partnerLogo} tone={tone} textClassName={`text-sm ${partnerClassName}`} />
+      <PartnerLogo label={partner} tone={tone} textClassName={`text-sm ${partnerClassName}`} />
     </div>
   );
 }
 
-export function CobrandBlock() {
-  const { t } = useLanguage();
+export function CobrandBlock({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const l = b.logo;
   const p = l.partnerLogo;
@@ -60,8 +68,8 @@ export function CobrandBlock() {
   const half = 'h-8 w-4 sm:h-12 sm:w-6 lg:h-16 lg:w-8';
 
   const cards = [
-    { variant: 'do' as const, caption: l.cobrandDos[0], bg: 'bg-grey-0', node: <Pair /> },
-    { variant: 'do' as const, caption: l.cobrandDos[1], bg: 'bg-grey-1200', node: <Pair tone="dark" /> },
+    { variant: 'do' as const, caption: l.cobrandDos[0], bg: 'bg-grey-0', node: <Pair partner={p} /> },
+    { variant: 'do' as const, caption: l.cobrandDos[1], bg: 'bg-grey-1200', node: <Pair partner={p} tone="dark" /> },
     {
       variant: 'dont' as const,
       caption: l.cobrandDonts[0],
@@ -84,7 +92,7 @@ export function CobrandBlock() {
         </div>
       ),
     },
-    { variant: 'dont' as const, caption: l.cobrandDonts[2], bg: 'bg-grey-0', node: <Pair partnerClassName="text-danger" /> },
+    { variant: 'dont' as const, caption: l.cobrandDonts[2], bg: 'bg-grey-0', node: <Pair partner={p} partnerClassName="text-danger" /> },
     {
       variant: 'dont' as const,
       caption: l.cobrandDonts[3],

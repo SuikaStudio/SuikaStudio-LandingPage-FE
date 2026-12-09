@@ -1,6 +1,5 @@
-'use client';
-
-import { useLanguage } from '@/i18n/LanguageContext';
+import type { Locale } from '@/types';
+import { getDictionary } from '@/i18n/getDictionary';
 import {
   LOGO_RULES,
   bestLogoTone,
@@ -20,8 +19,8 @@ import { UsageCard } from './UsageCard';
 const LOCKUPS = ['horizontal', 'vertical', 'logogram'] as const;
 const hatch = 'bg-[repeating-linear-gradient(135deg,var(--color-grey-200)_0_1px,transparent_1px_8px)]';
 
-export function LogoSection() {
-  const { t } = useLanguage();
+export function LogoSection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   const b = t.brandPage;
   const l = b.logo;
 
@@ -64,7 +63,7 @@ export function LogoSection() {
         </div>
       </BrandBlock>
 
-      <CobrandBlock />
+      <CobrandBlock locale={locale} />
 
       <div className="grid gap-18 lg:grid-cols-2 lg:gap-6">
         <BrandBlock title={l.clearSpaceTitle} desc={l.clearSpaceDesc}>

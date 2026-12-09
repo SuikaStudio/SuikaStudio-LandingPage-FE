@@ -1,74 +1,14 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useLanguage } from "@/i18n/LanguageContext";
+import type { Locale } from "@/types";
+import { getDictionary } from "@/i18n/getDictionary";
 import { siteConfig } from "@/data/siteConfig";
+import { localePath } from "@/i18n/locale";
 import { GlitchLetters } from "@/components/ui/GlitchLetters";
+import { FullWidthWordmark } from "./FooterWordmark";
 
-function FullWidthWordmark({ text }: { text: string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const measureRef = useRef<HTMLSpanElement>(null);
-  const [fontSizePx, setFontSizePx] = useState<number | null>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    const measure = measureRef.current;
-    if (!container || !measure) return;
-
-    const updateSize = () => {
-      const containerWidth = container.clientWidth;
-      const baseWidth = measure.getBoundingClientRect().width;
-      if (containerWidth > 0 && baseWidth > 0) {
-        // Measure span uses 100px base font-size; 0.988 safety factor prevents right-edge glyph clipping on 'o'
-        const calculated = (containerWidth / baseWidth) * 100 * 0.988;
-        setFontSizePx(calculated);
-      }
-    };
-
-    updateSize();
-
-    const observer = new ResizeObserver(updateSize);
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, [text]);
-
-  return (
-    <div
-      ref={containerRef}
-      className="relative w-full overflow-x-clip select-none"
-    >
-      {/* Hidden 100px reference span clipped within container bounds to prevent mobile horizontal overflow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none invisible absolute inset-0 overflow-hidden"
-      >
-        <span
-          ref={measureRef}
-          style={{ fontSize: "100px" }}
-          className="inline-block whitespace-nowrap font-bold tracking-tighter leading-none"
-        >
-          {text}
-        </span>
-      </div>
-
-      {/* Visible Full-Width Monumental Display Text */}
-      <div
-        style={fontSizePx ? { fontSize: `${fontSizePx}px` } : undefined}
-        className={`w-full whitespace-nowrap font-bold tracking-tighter leading-[0.82] text-fg ${
-          fontSizePx ? "" : "text-[13.8vw]"
-        }`}
-      >
-        {text}
-      </div>
-    </div>
-  );
-}
-
-export function Footer() {
-  const { t } = useLanguage();
-  const f = t.footer;
+export function Footer({ locale }: { locale: Locale }) {
+  const f = getDictionary(locale).footer;
   const currentYear = 2026;
 
   return (
@@ -86,9 +26,9 @@ export function Footer() {
             className="xl:col-start-7 xl:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-12 max-w-2xl xl:max-w-none"
           >
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
+              <h3 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
                 {f.projectsTitle}
-              </h4>
+              </h3>
               <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
                 <li>
                   <a href={siteConfig.links.botInvite} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
@@ -97,15 +37,15 @@ export function Footer() {
                 </li>
                 <li>
                   <a href={siteConfig.links.fakeSaldo} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
-                    Fake Saldo
+                    Fekk Saldo
                   </a>
                 </li>
               </ul>
             </div>
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
+              <h3 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
                 {f.socialsTitle}
-              </h4>
+              </h3>
               <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
                 <li>
                   <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-fg transition-colors">
@@ -130,22 +70,22 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
+              <h3 className="font-mono text-xs uppercase tracking-wider font-medium text-muted mb-4">
                 {f.studioTitle}
-              </h4>
+              </h3>
               <ul className="space-y-3 text-xs sm:text-sm font-medium text-muted">
                 <li>
-                  <Link href="/brand-guidelines" className="hover:text-fg transition-colors">
+                  <Link href={localePath(locale, "/brand-guidelines")} className="hover:text-fg transition-colors">
                     {f.brandGuidelines}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy-policy" className="hover:text-fg transition-colors">
+                  <Link href={localePath(locale, "/privacy-policy")} className="hover:text-fg transition-colors">
                     {f.privacyPolicy}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms-of-service" className="hover:text-fg transition-colors">
+                  <Link href={localePath(locale, "/terms-of-service")} className="hover:text-fg transition-colors">
                     {f.termsOfService}
                   </Link>
                 </li>
@@ -166,19 +106,19 @@ export function Footer() {
         {/* Bottom Bar: Logo & Copyright */}
         <div className="pt-8 border-t border-line flex items-center justify-center sm:justify-start text-xs text-muted">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
-            <Link href="/" className="inline-flex items-center group">
+            <Link href={localePath(locale, "/")} className="inline-flex items-center group">
               <Image
-                src="/brand/logo-light.png"
+                src="/web/logo-light.webp"
                 alt="Suika Studio"
-                width={120}
-                height={30}
+                width={512}
+                height={197}
                 className="h-6 w-auto block dark:hidden object-contain transition-transform group-hover:scale-[1.02]"
               />
               <Image
-                src="/brand/logo-dark.png"
+                src="/web/logo-dark.webp"
                 alt="Suika Studio"
-                width={120}
-                height={30}
+                width={512}
+                height={199}
                 className="h-6 w-auto hidden dark:block object-contain transition-transform group-hover:scale-[1.02]"
               />
             </Link>
