@@ -274,7 +274,7 @@ Urutan section, dengan nomor ala daftar isi:
    - *Lettering logo.* Nama font DK Cool Crayon dan tempat pemakaiannya. Bentuk tampilannya tergantung keputusan lisensi (10.9 poin 1).
    - *Font UI.* Specimen Geist Sans: Display 98px, H1 72px, H2 42px, Body 17,5px, masing-masing dengan label ukuran/line-height/weight dari token. Geist Mono untuk label dan kode.
 4. **04 Penulisan Nama**
-   - Benar: `Suika Studio`, `Suika Bot`, `Fake Saldo`, `suikastd.dev` (domain selalu huruf kecil).
+   - Benar: `Suika Studio`, `Suika Bot`, `Fekk Saldo` (diganti dari `Fake Saldo`, lihat 13.2), `suikastd.dev` (domain selalu huruf kecil).
    - Salah: `SuikaStudio`, `suika studio`, `SUIKA STUDIO` di kalimat biasa (huruf kapital semua hanya boleh di label mono).
    - Format sama dengan grid Do/Don't di section 01.
 5. **05 Unduh Aset**
@@ -628,7 +628,7 @@ Bagian yang ditambahkan saat fiturnya benar-benar hidup (bukan sebelumnya):
 1. **Pengelola:** "Suika Studio".
 2. **Kontak privasi:** `support@suikastd.dev`.
 3. **Hosting:** semua frontend (suikastd.dev, Fake Saldo, situs Suika Bot) di **Cloudflare Pages**. Backend Fake Saldo dan Suika Bot **self-hosted** di server milik Suika Studio.
-4. **Fake Saldo:** backend tidak memanggil layanan pihak ketiga dan tidak mencatat isi request.
+4. **Fake Saldo:** backend tidak memanggil layanan pihak ketiga dan tidak mencatat isi request. *(Sudah tidak berlaku sebagian, lihat 13.3.)*
 5. **Riwayat AI:** disimpan sampai pengguna menghapusnya; tidak terhapus otomatis. Jika kapasitas penuh, riwayat lama tertimpa yang baru. Tiap pengguna bisa menghapus riwayatnya sendiri lewat perintah di bot. *Penyedia model AI belum dijawab.*
 6. **Donasi:** lewat **Midtrans** (QRIS, GoPay, DANA, transfer bank, dll.). Leaderboard publik hanya menampilkan nama (atau "Anonim") dan nominal. Nomor HP hanya untuk mencocokkan donatur dengan nama yang sama, tidak pernah ditampilkan.
 7. **Pesan biasa:** tidak disimpan atau dicatat. Hanya saat log development diaktifkan, pesan bisa muncul sementara di log.
@@ -719,3 +719,233 @@ Ringkasan 3 card, lalu bagian:
 
 # Catatan: daftar isi bisa di-scroll (2026-12-05)
 - `SectionToc` desktop: judul "Daftar isi" tetap, hanya daftar yang di-scroll jika lebih tinggi dari layar (`max-h: 100dvh - 11rem`, scrollbar tipis, `overscroll-contain`). Item aktif otomatis digulir agar tetap terlihat. Berlaku di halaman brand dan halaman legal.
+
+# Perbaikan: force dark browser & pembaruan kebijakan Fekk Saldo (2026-12-09)
+
+## 13.1 Force dark
+- Masalah: browser dengan force dark (Android WebView seperti 1DM+/Hola, Chrome Android "Darken websites") menggelapkan tema terang karena `:root` hanya menyatakan `color-scheme: light`.
+- Perbaikan: `:root` memakai `color-scheme: only light` (`only` melarang browser mengubah warna); tema gelap tetap `color-scheme: dark`. `viewport.colorScheme: 'light dark'` di `layout.tsx` menghasilkan `<meta name="color-scheme" content="light dark">`.
+- Batasan: browser yang menyuntikkan filter invert sendiri tidak bisa dicegah dari sisi situs.
+
+## 13.2 Nama produk
+- Keputusan pemilik (2026-12-09): nama produk ditulis **Fekk Saldo** (bukan lagi "Fake Saldo") di semua teks yang terlihat pengguna, ID dan EN. Ini menggantikan aturan penulisan nama di 10.5 poin 4. Identifier kode (`fakeSaldo`, `fake-saldo`) tidak diubah. Keyword SEO tetap memuat "Fake Saldo" di samping "Fekk Saldo" karena orang masih mencarinya dengan ejaan itu.
+
+## 13.3 Fakta pemrosesan data Fekk Saldo yang baru (dari kode Fekk Saldo, dicek sesi Fekk Saldo 2026-12-09)
+Menggantikan 11.10 poin 4 ("backend tidak memanggil layanan pihak ketiga").
+- **Form:** nama, rekening, nominal, foto profil diproses lalu dibuang; tidak disimpan atau dicatat. Gambar hasil hilang dari layar setelah 20 detik.
+- **Alamat IP:** dipakai untuk membatasi jumlah permintaan (disimpan di memori, jendela 60 detik, lalu dihapus) dan diteruskan ke **Cloudflare Turnstile** (siteverify) untuk verifikasi bot. Tidak disimpan permanen.
+- **Donasi:** lewat Midtrans Snap; skripnya baru dimuat saat jendela donasi dibuka. Selama pembayaran Midtrans dapat memproses data perangkat dan memasang cookie sendiri. Server hanya mencatat ID pesanan + status pembayaran dari notifikasi Midtrans, tanpa data pribadi donatur.
+- **Banner promosi:** hanya produk Suika Studio sendiri (SuikaBot); tautannya memuat parameter UTM. Tidak ada analytics, cookie pelacak, atau iklan pihak ketiga.
+- **localStorage:** tema + status transaksi donasi.
+- **Hosting:** frontend tetap di Cloudflare Pages.
+- **Log proxy (belum diketahui):** apakah reverse proxy di depan backend (Traefik/Dokploy) atau Cloudflare menyimpan log akses belum dipastikan. Kebijakan menulis "tidak dicatat di log aplikasi" dan menyebut bahwa infrastruktur jaringan bisa mencatat data teknis seperti IP dan waktu akses. Perbarui jika sudah dipastikan.
+
+## 13.4 Perubahan teks
+- Privasi `#fekk-saldo`: judul jadi Fekk Saldo; tambah subbagian foto profil & gambar hasil, alamat IP, donasi, banner promosi, penyimpanan di perangkat. Ringkasan "Tidak ada yang disimpan atau dilacak" diganti karena tidak lagi tepat.
+- Privasi pihak ketiga: Cloudflare juga untuk Turnstile; Midtrans juga untuk donasi Fekk Saldo. Tabel masa simpan: tambah baris alamat IP Fekk Saldo.
+- Ketentuan `#fekk-saldo`: kalimat bahwa nama & logo di daftar pilihan aplikasi adalah plesetan untuk hiburan. Bagian Donasi umum juga mencakup Fekk Saldo.
+- Tanggal "Terakhir diperbarui" kedua halaman: 2026-12-09; "Berlaku sejak" tetap 2027-01-01.
+- Setelah final, teks dikirim ke sesi Fekk Saldo agar halaman versinya disamakan (sudah disamakan di FakeSaldo-FE, 2026-12-09).
+- Donasi Fekk Saldo: data di jendela donasi (nama/"Anonim", email, nomor HP, nominal, pesan) dikirim ke Midtrans. Keputusan pemilik (2026-12-09): papan peringkat Suika Bot hanya berisi donasi yang diterima lewat bot WhatsApp; donasi Fekk Saldo (order ID berawalan `SST-01-`) tidak digabung untuk saat ini. Ketentuan menyebut ini secara tegas; perbarui jika nanti digabung.
+
+## 13.5 Fekk Saldo memakai Cloudflare Web Analytics (2026-12-09, dari sesi Fekk Saldo)
+- Pemilik menyalakan Cloudflare Web Analytics untuk fekk-saldo.suikastd.dev: beacon disisipkan Cloudflare Pages (`static.cloudflareinsights.com/beacon.min.js` → `cloudflareinsights.com/cdn-cgi/rum`). Tanpa cookie dan tanpa penyimpanan di perangkat; hanya statistik agregat (halaman, referrer, negara, perangkat/browser, kecepatan). Isi form dan gambar hasil tidak ikut dikirim.
+- Kebijakan Privasi (ID & EN) diselaraskan dengan teks yang dipakai di Fekk Saldo: kartu ringkasan Fekk Saldo, subjudul "Statistik kunjungan & banner promosi", deskripsi Cloudflare di daftar pihak ketiga.
+- suikastd.dev sendiri tetap tanpa analytics (dicek: tidak ada beacon di halaman live), jadi kalimat "tidak memiliki ... layanan analytics" untuk website ini tidak diubah. Kalau suatu saat dinyalakan juga di suikastd.dev, samakan teksnya.
+
+## 13.6 Cookie bahasa & Cloudflare Web Analytics di suikastd.dev (2026-12-09)
+- **Koreksi:** sejak i18n tahap 1 (14.5), pilihan bahasa disimpan di cookie fungsional `suika_locale` (1 tahun, `SameSite=Lax`), dibaca worker Cloudflare untuk membuka bahasa yang dipilih. Kebijakan Privasi sebelumnya masih menulis "tanpa cookie" dan "bahasa di localStorage" — diperbaiki. Tema tetap di localStorage. Header bahasa browser (`Accept-Language`) dipakai worker untuk memilih bahasa pada kunjungan pertama dan tidak disimpan.
+- **Web Analytics sudah aktif** (ditemukan sesi Fekk Saldo, diverifikasi 2026-12-09): Web Analytics terdaftar di tingkat zona `suikastd.dev` dengan "Automatic setup" (RUM: "Enable, excluding visitor data in the EU"). Beacon `static.cloudflareinsights.com/beacon.min.js` disisipkan di edge untuk request browser ke semua host yang di-proxy: `suikastd.dev`, `www.`, `bot.`, `fekk-saldo.` (curl tanpa header browser tidak mendapat beacon — sebab pengecekan pertama keliru). Karena disisipkan setelah respons keluar dari `_worker.js`, semua URL ikut terukur; `*.pages.dev` (preview) tidak.
+  - **Jangan** menyalakan lagi Web Analytics di pengaturan project Pages: bisa menyisipkan beacon kedua dan menghitung ganda.
+  - Situs tidak memasang CSP, jadi beacon berjalan. Teks "tanpa analytics" di production sudah tidak akurat sejak setelan zona ini aktif; perbaikan teks perlu segera naik.
+  - Kebijakan Privasi (ID & EN): ringkasan website, paragraf pembuka, subjudul baru "Statistik kunjungan" (termasuk "kunjungan dari Uni Eropa tidak dihitung"), kalimat di bagian Suika Bot, entri Cloudflare di pihak ketiga (suikastd.dev, situs Suika Bot, Fekk Saldo), tabel masa simpan (data mentah ±7 hari lalu diringkas; dasbor 6 bulan — menurut dokumentasi Cloudflare), contoh di "Perubahan kebijakan".
+  - Kalau setelan EU atau cakupan host di dashboard diubah, teks ini ikut disesuaikan.
+
+# Performa & Lighthouse (2026-12-09)
+- **Aset tampilan terpisah dari aset unduhan.** `public/web/` berisi salinan ringan untuk ditampilkan: `logo-icon-96.webp` (navbar), `logo-light/dark.webp` (hero, footer, halaman brand), `logo-title-down(-dark)-256.webp` dan `logo-icon-256.webp` (halaman brand), `*-preview-960.webp` (card proyek), `icon-192/512.png` (manifest, PNG terkuantisasi). File asli di `public/brand/` dan `public/projects/` tetap dipakai untuk unduhan, lightbox zoom, JSON-LD, dan OG. Kalau logo diganti, buat ulang salinan di `public/web/`.
+- `siteConfig.projectThumbs` dipakai card; `projectImages` (ukuran penuh) tetap untuk lightbox & JSON-LD. Preview Suika Bot tidak lagi `priority` (letaknya di bawah layar pertama).
+- Logo hero tidak `priority`: tersembunyi sampai typewriter selesai, jadi preload hanya berebut bandwidth dengan font & CSS.
+- **Typewriter hero tanpa layout shift:** sisa judul yang belum diketik dirender `invisible`, kursor ditempel pada span inline nol-lebar dan berkedip dengan CSS (`animate-cursor-blink`, 1 detik), bukan `setInterval`. CLS desktop 0,11 → 0.
+- **`FlowingText`:** blur saat muncul hanya di `md` ke atas; di HP cukup fade + geser. `will-change` permanen dihapus, `transition-all` dipersempit, hormati `prefers-reduced-motion`. Ini mengubah catatan bagian 8 bahwa `blur-[3px]` tetap ada: sekarang hanya di layar `md`+. Alasan: animasi filter pada puluhan kata sekaligus membuat section manifesto patah-patah di HP.
+- Aksesibilitas: judul kolom footer `h4` → `h3` (urutan heading), badge "Perbesar" di card proyek `aria-hidden`.
+- Temuan kontras di halaman brand sengaja dibiarkan: itu contoh warna dan contoh "jangan".
+
+# 14. Design: URL per bahasa + server component + deteksi bahasa di Cloudflare (2026-12-09)
+
+## 14.1 Tujuan
+1. **SEO bahasa Indonesia:** saat ini HTML hasil build selalu bahasa Inggris (`lang="en"`), bahasa Indonesia baru muncul setelah JS membaca `localStorage`. Google tidak pernah melihat versi Indonesia, dan `hreflang` menyatakan `en-US` dan `id-ID` di URL yang sama. JSON-LD FAQ juga berbahasa Indonesia di halaman yang `lang="en"`.
+2. **Performa HP:** semua section adalah client component karena bergantung pada `useLanguage()`, sehingga seluruh halaman di-hydrate. Dengan bahasa ditentukan oleh URL, teks bisa dirender saat build sebagai server component, dan JS hanya untuk bagian interaktif.
+3. **Bahasa otomatis tanpa kedipan:** pengunjung yang browsernya berbahasa Indonesia langsung mendapat versi Indonesia sebelum halaman dikirim.
+
+## 14.2 Struktur URL
+- **Inggris tetap di URL sekarang** (tanpa prefix): `/`, `/privacy-policy`, `/terms-of-service`, `/brand-guidelines`. Alasan: URL yang sudah terindeks, link dari subdomain (`suikastd.dev/privacy-policy#fekk-saldo`), dan `_redirects` yang ada tidak berubah.
+- **Indonesia di bawah `/id`**: `/id`, `/id/privacy-policy`, `/id/terms-of-service`, `/id/brand-guidelines`.
+- Anchor section (`#fekk-saldo`, `#manifesto`, dll.) sama di kedua bahasa (sudah netral bahasa).
+- `_redirects` tambahan: `/id/tos`, `/id/terms` → `/id/terms-of-service`; `/id/privacy` → `/id/privacy-policy` (301).
+
+## 14.3 Struktur `src/app` (dua root layout lewat route group)
+```
+src/app/
+  (en)/layout.tsx          <html lang="en">, metadata & JSON-LD bahasa Inggris
+  (en)/page.tsx            -> <HomePage locale="en" />
+  (en)/privacy-policy/page.tsx, terms-of-service/page.tsx, brand-guidelines/page.tsx
+  (id)/layout.tsx          <html lang="id">, metadata & JSON-LD bahasa Indonesia
+  (id)/id/page.tsx         -> <HomePage locale="id" />
+  (id)/id/privacy-policy/page.tsx, ...
+  global-not-found.tsx     404 bersama (experimental.globalNotFound), dwibahasa singkat
+  sitemap.ts, robots.ts, manifest.ts, icon.png, apple-icon.png (tetap di root app)
+```
+- Isi halaman dipindah ke komponen bersama (mis. `src/components/pages/HomePage.tsx`) yang menerima `locale`; file `page.tsx` per bahasa hanya pembungkus tipis. Tidak ada teks yang diduplikasi.
+- Kedua root layout memakai satu komponen bersama (`RootShell`) untuk font, skrip tema, `<body>`, dsb., supaya tidak ada dua salinan.
+- Konsekuensi (dari dokumentasi Next.js): pindah antar root layout = full page load. Dipakai hanya saat ganti bahasa, jadi wajar.
+- Tetap `output: "export"`; tidak ada yang membutuhkan server runtime.
+
+## 14.4 Server vs client component
+- **Server (dirender saat build, tanpa JS):** kerangka halaman, judul/teks section (Statement, Products, Features, FAQ, CommunityCta, Footer), isi halaman legal (`LegalDocument`), isi halaman brand. Kamus diambil di server lewat `getDictionary(locale)` (`server-only`), jadi kamus dua bahasa tidak lagi ikut dikirim ke browser.
+- **Client (island kecil, menerima string lewat props):** typewriter Hero, `FlowingText`, `ScrollBackdrop`, `CustomCursor`, `ScrollToTop`, `ThemeToggle`, `LanguageToggle`, menu mobile + scroll spy Navbar, accordion FAQ (jika butuh state), gambar proyek + lightbox, `DesktopSpotlightCard`, `GlitchLetters`, daftar isi (`SectionToc`), tombol salin warna, dsb.
+- Aturan: island hanya menerima string yang dibutuhkannya, bukan seluruh objek kamus (agar payload RSC tetap kecil).
+- `LanguageProvider` + `localStorage` untuk konten dihapus. Locale berasal dari URL.
+
+## 14.5 Tombol ganti bahasa
+- Jadi link ke halaman yang sama dalam bahasa lain (`/privacy-policy#x` ↔ `/id/privacy-policy#x`, hash ikut).
+- Saat diklik, set cookie `suika_locale=en|id` (1 tahun, `SameSite=Lax`, sudah dipakai kode sekarang). Cookie ini dibaca fungsi Cloudflare (14.6) sebagai pilihan eksplisit pengguna.
+- `localStorage['suika_locale']` lama: dipindah satu kali ke cookie oleh skrip kecil di `<head>` (agar pengguna lama yang pernah memilih tetap konsisten), lalu dihapus.
+
+## 14.6 Deteksi bahasa di Cloudflare (`public/_worker.js` + `public/_routes.json`)
+**Kenapa `_worker.js`, bukan folder `functions/`:** workflow deploy (`deploy-prod.yml`) hanya mengunduh artefak `out/` lalu menjalankan `wrangler pages deploy out` tanpa checkout repo, jadi `functions/` di root repo tidak ikut. File di `public/` otomatis tersalin ke `out/`, sehingga `_worker.js` (Pages "advanced mode") ikut ter-deploy tanpa mengubah workflow.
+
+**`_routes.json`** membatasi worker hanya ke URL halaman, sehingga aset (`/_next/*`, gambar, font) dan path `_redirects` tidak memanggil worker:
+`include: ["/", "/privacy-policy", "/terms-of-service", "/brand-guidelines"]`. Path `/id/*` tidak di-include, karena worker tidak pernah mengubah URL bahasa Indonesia.
+
+**Aturan worker** (hanya untuk path Inggris di atas):
+1. Bot/crawler, request bukan `GET`/`HEAD`, atau ada query `?lang=en` → layani apa adanya.
+2. Cookie `suika_locale=en` → layani versi Inggris.
+3. Cookie `suika_locale=id` → `302` ke `/id` + path (query dipertahankan; hash dipertahankan browser).
+4. Tanpa cookie: bahasa utama di `Accept-Language` (kualitas tertinggi) adalah `id` (atau kode lama `in`) → `302` ke `/id` + path. Selain itu → versi Inggris.
+5. Respons redirect: `Cache-Control: private, no-store` dan `Vary: Accept-Language, Cookie`, agar redirect tidak ter-cache untuk pengunjung lain.
+6. Selain redirect, worker meneruskan ke `env.ASSETS.fetch(request)` (file statis biasa).
+7. Respons halaman Inggris yang dilayani worker juga diberi `Vary: Accept-Language, Cookie`, agar cache perantara tidak menyimpan versi Inggris untuk pengunjung yang seharusnya diarahkan ke `/id` (HTML Pages sudah `max-age=0, must-revalidate`, jadi tidak mengurangi cache browser).
+8. Deteksi bot memakai pola User-Agent sederhana (`bot`, `crawl`, `spider`, `slurp`, pratinjau link seperti `facebookexternalhit`, `WhatsApp`, `TelegramBot`, `Discordbot`, `Slackbot`). Bot selalu mendapat versi Inggris di URL Inggris.
+
+**`_redirects` + worker:** Cloudflare tidak menerapkan `_redirects` pada path yang ditangani worker. Karena `_routes.json` hanya meng-include 4 URL halaman, path di `_redirects` (`/tos`, `/privacy`, `/id/*`, dst.) tidak lewat worker dan tetap berjalan.
+
+**SEO:** Googlebot biasanya merayap tanpa `Accept-Language` bahasa Indonesia, jadi selalu mendapat versi Inggris di `/` dan menemukan `/id` lewat `hreflang` + sitemap. Redirect hanya `302` dan hanya dari URL Inggris ke `/id`, tidak pernah sebaliknya (sesuai anjuran Google: jangan paksa redirect bolak-balik berdasarkan bahasa).
+
+**Biaya:** request ke worker dihitung dalam kuota Workers (paket gratis 100.000 request/hari). Karena hanya 4 URL halaman yang memanggil worker, aset tidak dihitung.
+
+**Pengujian:** `wrangler pages dev out` secara lokal, lalu deploy preview sebelum production. Perlu dipastikan di preview bahwa `_redirects` yang ada tetap berjalan bersama `_worker.js`.
+
+**Tanpa worker (mis. `bun run dev`):** semua tetap berfungsi, hanya tidak ada redirect otomatis.
+
+## 14.7 SEO per bahasa
+- `metadata` per halaman per bahasa: `title`, `description`, `openGraph.locale` (`en_US` / `id_ID`), `alternates.canonical` ke URL bahasanya sendiri, `alternates.languages`: `en` → URL Inggris, `id` → URL `/id`, `x-default` → URL Inggris.
+- JSON-LD (Organization, WebSite, WebApplication, FAQPage) dibuat dari kamus sesuai bahasa halaman; FAQPage harus sama dengan FAQ yang tampil.
+- `sitemap.ts`: kedua versi tiap halaman, dengan `alternates.languages`.
+- `manifest.ts` tetap satu (Inggris).
+
+## 14.8 Tahapan (masing-masing lint + build + diukur sebelum lanjut)
+1. **Routing & SEO:** struktur 14.3, metadata/JSON-LD/sitemap/hreflang 14.7, tombol bahasa 14.5. Komponen masih boleh client, tapi locale dari URL (props/context yang diisi layout), bukan `localStorage`.
+2. **Beranda ke server component** (14.4), ukur Lighthouse vs sebelum.
+3. **Halaman legal & brand ke server component.**
+4. **Worker Cloudflare** (14.6) + `_redirects` `/id/*`, uji dengan `wrangler pages dev` dan deploy preview.
+5. Kabari sesi Fekk Saldo/Suika Bot: link kebijakan versi Indonesia tersedia di `/id/privacy-policy#...` (opsional untuk dipakai).
+
+## 14.9 Risiko & catatan
+- `global-not-found` masih berlabel experimental di Next.js 16.4. Kalau bermasalah dengan static export, alternatif: satu `404.html` statis di `public/`.
+- Link lama ke `/` dari pengguna berbahasa Indonesia akan di-redirect ke `/id` (dengan worker) — perilaku yang diinginkan.
+- Pengguna yang memakai browser Inggris tapi ingin bahasa Indonesia cukup memilih sekali lewat tombol (cookie).
+
+## 14.10 Implementasi tahap 1 (2026-12-09)
+- `src/i18n/locale.ts`: `localePath`, `stripLocale`, `alternatesFor`, nama cookie. `src/i18n/seo.ts`: `rootMetadata`, `pageMetadata`, `siteJsonLd` (Organization + WebSite, semua halaman), `homeJsonLd` (produk + FAQPage, beranda saja; FAQ diambil dari kamus FAQ yang tampil, jadi dua pertanyaan JSON-LD lama yang tidak tampil di halaman dihapus).
+- `src/components/layout/RootShell.tsx`: `<html lang>`, font, skrip tema + migrasi `localStorage` → cookie, JSON-LD situs, `LanguageProvider locale`. Dipakai `src/app/(en)/layout.tsx`, `src/app/(id)/layout.tsx`, dan `src/app/global-not-found.tsx`.
+- Isi halaman dipindah ke `src/components/pages/*Page.tsx`; file `page.tsx` per bahasa hanya pembungkus + `metadata`.
+- `LanguageProvider` menerima `locale` dari layout; `setLocale` = set cookie + `location.assign` ke URL bahasa lain (hash & query ikut). Komponen masih client (tahap 2–3 yang memindahkan ke server).
+- Link internal (Navbar, Footer, link `[label](/path)` di dokumen legal) memakai `localePath`.
+- `public/_redirects`: `/id/tos`, `/id/terms`, `/id/privacy`.
+- **Catatan build di Windows:** Next.js 16.4 menulis file prefetch segmen (`__next.<segmen>.__PAGE__.txt`) memakai pemisah path OS; di Windows jadi folder bertingkat sehingga prefetch 404 dan navigasi jatuh ke full page load. Ini sudah terjadi sebelum tahap 1 (halaman selain beranda), dan route group membuatnya ikut terjadi di beranda. Build production (GitHub Actions, Linux) tidak terkena. Untuk uji lokal di Windows, ratakan dulu folder `__next.*` hasil build.
+
+## 14.11 Implementasi tahap 2 (2026-12-09)
+- Section beranda jadi server component yang menerima `locale` dan memanggil `getDictionary`: `Hero`, `Statement`, `Features`, `Products`, `Faq`, `CommunityCta`, `Footer`. Teks dirender langsung di HTML; kamus tidak lagi ikut di JS beranda/legal (masih ada di JS halaman brand sampai tahap 3).
+- Island client (menerima string lewat props): `HeroReveal` (efek mengetik judul), `CommunityReveal`, `ShowcaseTitle`, `ProjectPreview` (lightbox + kursor), `Pillars`, `FaqAccordion`, `FooterWordmark`, `Navbar`.
+- Pola reveal: island memasang `data-typed` di pembungkus `group/hero` / `group/cta`; elemen yang dirender server (subjudul, CTA, tombol sosial) muncul lewat varian `group-data-[typed=true]/…:` + delay CSS. Tidak ada state yang perlu di-hydrate untuk elemen-elemen itu.
+- `src/components/ui/Typewriter.tsx`: `useTypewriter`, `TypingCaret`, `TypedText` dipakai bersama. Sisa teks yang belum terketik dirender `invisible` (tinggi tetap, CLS 0); teks lengkap ada di `sr-only` untuk pembaca layar dan crawler. `useInView.ts` untuk memicu animasi saat terlihat.
+- Hasil ukur (build lokal, diratakan, 3× bergantian): JS beranda gzip 209 → 195 KB; HTML gzip ±15 → 20 KB (payload RSC). Skor Lighthouse praktis sama dengan tahap 1 (mobile 62–79, desktop 76–99, sangat berisik). Long task terbesar berasal dari chunk framework React/Next yang sama di kedua build, bukan dari komponen situs. Accessibility, Best Practices, SEO tetap 100; CLS 0.
+- Dicek di browser (EN & `/id`): reveal hero & CTA, judul showcase terketik penuh, akordeon FAQ, pilar, wordmark footer, lightbox di viewport mobile (buka, Esc menutup); tanpa error console/hydration.
+
+## 14.12 Implementasi tahap 3 (2026-12-09)
+- Komponen halaman brand jadi server component yang menerima `locale` dan memanggil `getDictionary`: `BrandHeader`, `BrandToc`, `LogoSection`, `CobrandBlock`, `ColorSection`, `TypographySection`, `TypographyExtras`, `NamingSection`, `ApplicationsSection`, `DownloadSection`. `Pair` di `CobrandBlock` menerima label partner lewat props.
+- `LegalDocument` jadi server component dengan prop `locale`; hanya isi bahasa yang aktif yang dirender (dulu isi dua bahasa ikut dikirim sebagai props client).
+- Yang tetap client: `SectionToc`, `ColorSwatch` (salin hex), `ScrollBackdrop`/`BrandBackdrop`, `ScrollToTop`, `Navbar`, `LanguageToggle`. Tidak ada yang mengimpor data kamus.
+- `src/i18n/useDictionary.ts` dihapus; `LanguageContext` hanya membawa `locale` + `setLocale`.
+- Hasil ukur (build lokal, diratakan, mobile, 3× bergantian, `/id/brand-guidelines` dan `/id/privacy-policy`):
+  - Brand: JS gzip 204 → 185 KB, HTML gzip 17 → 27 KB (payload RSC berisi konten). TBT 2,5–7,2 s → 0,7–2,7 s; Performance 52–61 → 59–72.
+  - Privacy: JS gzip 187 → 183 KB, HTML 21,9 → 20,5 KB; skor praktis sama (64–77).
+  - Accessibility tetap 100 (brand 96 karena contoh kontras "jangan" yang disengaja), Best Practices & SEO 100, CLS 0.
+- Dicek di browser: judul & `lang` per bahasa, daftar isi (klik → scroll ke section), tombol salin warna (live region "Tersalin"), ganti bahasa di halaman brand (hash ikut), link internal dokumen legal sesuai bahasa (`/id/terms-of-service`, `/privacy-policy`); tanpa error console.
+
+## 14.13 Implementasi tahap 4 (2026-12-09)
+- `public/_worker.js` (Pages advanced mode) dan `public/_routes.json` (include hanya `/`, `/privacy-policy`, `/terms-of-service`, `/brand-guidelines`). Keduanya ikut tersalin ke `out/`, jadi workflow deploy tidak perlu diubah.
+- Aturan sesuai 14.6. Tambahan: path dengan garis miring di akhir (`/privacy-policy/`) juga diteruskan Pages ke worker; target redirect dibuang garis miringnya supaya cukup satu redirect (`/id/privacy-policy`).
+- Uji logika (Node, `env.ASSETS` tiruan): 16 skenario — Accept-Language `id`/`in`/`en`, urutan & bobot `q`, `q=0`, `*`, tanpa header, cookie `en`/`id` mengalahkan header, `?lang=en`, Googlebot, pratinjau WhatsApp, `HEAD`, `POST`, query dipertahankan, header `Vary` & `Cache-Control`.
+- Uji end-to-end dengan `wrangler pages dev` (build lokal):
+  - Redirect 302 dari 4 URL Inggris ke `/id/...` untuk browser Indonesia; versi Inggris untuk browser Inggris, cookie `en`, `?lang=en`, dan bot.
+  - Tidak lewat worker: `/id/*`, aset, `sitemap.xml`, 404 (`global-not-found`).
+  - `_redirects` tetap jalan: `/tos`, `/privacy`, `/id/tos`, `/id/terms`, `/id/privacy` (301). `/privacy-policy.html` → 308 bawaan Pages.
+  - Chrome dengan bahasa Indonesia: `/` → `/id`; `/privacy-policy#fekk-saldo` → `/id/privacy-policy#fekk-saldo`; ganti ke EN tetap di Inggris (cookie `en`), kunjungan ulang `/` tetap Inggris; ganti ke ID lalu buka `/brand-guidelines` → `/id/brand-guidelines`. Tanpa error console.
+- Deploy preview (2026-12-09, disetujui pemilik): `wrangler pages deploy` ke project `suikastudio-landingpage`, branch `preview-i18n` (production = `main`, tidak berubah), dari build lokal yang folder `__next.*`-nya sudah diratakan. URL: `https://preview-i18n.suikastudio-landingpage.pages.dev`. 21 skenario redirect (worker, `_redirects`, aset, 404) dan alur bahasa di Chrome sama persis dengan uji lokal.
+- Setelah production, kabari sesi Fekk Saldo/Suika Bot soal link `/id/privacy-policy#...` (14.8 langkah 5).
+
+# 15. Audit mobile lanjutan (2026-12-09)
+
+## 15.1 Temuan
+- LCP mobile 3,5–5 s (lab Lighthouse) dan 6,2 s (Chrome dengan CPU 4× + Slow 4G). Hampir semuanya **render delay**: TTFB & unduh cepat, tapi elemen terbesar baru tampil terlambat.
+- Penyebab: di hero, sisa judul yang belum terketik dirender `invisible`, logo/subjudul/CTA `opacity-0`. Pengetikan baru mulai setelah hydration (di HP ±1,5–4 s), lalu ±2 s mengetik. Elemen terbesar di layar (judul) bertambah per huruf, jadi LCP baru final saat pengetikan selesai.
+- Uji dengan CSS disuntikkan (median 3×, CPU 4×, Slow 4G, `/id`): judul utuh sejak awal → LCP 6,2 s → 2,1 s (= FCP). Logo langsung tampil saja → 3,4 s.
+- Sisa TBT terutama dari chunk framework React/Next dan raster GPU saat load (tidak bisa dihapus dari sisi situs).
+
+## 15.2 Keputusan
+- **Teks "ghost" (hanya judul hero):** sisa teks yang belum terketik ditampilkan samar (warna teks yang sama, `opacity-50`), bukan disembunyikan. Ketikan mengisi teks samar itu dari kiri ke kanan; kursor tetap.
+  - Dua lapisan di satu sel grid (`TypedText ghost`): lapisan samar tidak pernah berubah, lapisan atas = bagian terketik + sisa `invisible`. Huruf yang terlihat tidak pernah bergeser, jadi CLS tetap 0 (versi pertama dengan satu lapisan memberi CLS 0,15 karena posisi awal teks samar bergeser per huruf).
+  - `opacity-50` agar kontras teks besar ≥ 3:1 di kedua tema (20% gagal audit kontras: 1,8:1).
+  - Judul showcase dan community (di bawah lipatan) tetap tanpa ghost: tidak memengaruhi LCP, dan lapisan kedua hanya menambah layout + paint per huruf saat pengguna sedang scroll.
+  - Judul sudah terbaca sejak paint pertama, meski JavaScript belum jalan; efek ketik tetap ada.
+  - LCP jatuh di paint pertama judul, tidak menunggu hydration + pengetikan.
+- Urutan muncul logo → subjudul → CTA setelah pengetikan selesai tidak diubah.
+
+## 15.3 Lag saat scroll di HP
+- Scroll-spy `Navbar` dulu membaca `getBoundingClientRect()` 3 section di setiap event scroll; bila ada style yang baru berubah (animasi reveal), itu memaksa hitung ulang style/layout di tengah scroll. Diganti `IntersectionObserver` dengan pita 15–45% layar (perilaku sama: section terbawah yang melintas aktif, kosong saat di hero).
+- Tailwind v4: `translate-y-*` memakai properti CSS `translate`, `scale-*` memakai `scale` (bukan `transform`). Transisi `[opacity,transform]` sebelumnya membuat geseran melompat; reveal sekarang `transition-[opacity,translate(,scale)]` (Hero, CommunityCta, Pillars, ScrollToTop), bukan `transition-all`.
+- `FlowingText` di HP hanya memudar (tanpa geser/blur); geser + blur mulai `md`. Menggeser puluhan kata sekaligus membuat banyak layer bergerak dan menurunkan fps di HP.
+
+## 15.4 Hasil ukur (build lokal, Chrome dengan emulasi HP)
+- LCP `/id` (CPU 4×, Slow 4G, median 3×): 6,2 s → 2,0 s; LCP = FCP (judul hero). `/`: 6,2 s → 1,9 s. CLS 0. Accessibility 100.
+- Scroll seluruh beranda (CPU 4×): rata-rata fps setara dengan sebelumnya (±40 fps scroll pertama, ±50 fps scroll kedua); jeda terpanjang terjadi saat gambar showcase pertama kali di-raster (GPU), bukan di main thread.
+- Lighthouse lokal: observed LCP turun ke ≈ FCP, tetapi LCP simulasi (Lantern) tetap ±3,4–4,2 s karena menghitung semua JS yang mulai diunduh sebelum paint pertama; TBT sangat berisik di mesin Windows ini (0,6–11 s di build yang sama) karena main thread menunggu GPU software headless. Ukur ulang dengan PageSpeed Insights setelah deploy (preview/production).
+
+## 15.5 Preview vs production (Lighthouse mobile lokal, jaringan sungguhan, 3× bergantian)
+| | Production (sebelum sesi ini) | Preview |
+|---|---|---|
+| LCP beranda / privacy | 3,9–5,1 s / 5,4–5,5 s | 2,6–2,7 s / 2,5–2,7 s |
+| FCP (simulasi) | 2,6–2,8 s | 1,0–1,35 s |
+| TTI privacy | 5,4–5,5 s | 2,6–2,9 s |
+| CLS beranda | 0,007–0,024 | 0 |
+| Accessibility | 98 | 100 |
+| JS gzip beranda / privacy | 207 / 200 KB | 194 / 187 KB |
+- TBT preview terlihat lebih tinggi (beranda 1,4–4,8 s vs 0,6–0,9 s) karena FCP jauh lebih awal: TBT hanya menghitung long task setelah FCP, dan di production JS yang sama sebagian besar berjalan sebelum FCP. Total JS dan kerja main thread preview lebih kecil.
+- SEO preview 69 hanya karena `x-robots-tag: noindex` yang dipasang Cloudflare di URL preview. SEO production 92 karena `robots.txt` dari fitur Cloudflare "Managed robots.txt" (direktif `Content-Signal` belum dikenali Lighthouse) — pengaturan zona di dashboard, bukan kode.
+- PageSpeed Insights API tanpa key ditolak (429); ukur ulang lewat pagespeed.web.dev setelah production.
+
+# 16. Halaman 404: reload berulang di dev + Navbar & Footer (2026-12-09)
+
+## 16.1 Reload berulang di `next dev`
+- Gejala: membuka URL yang tidak ada di `next dev` (port 3000) membuat halaman reload terus ("Compiled in 1ms" berulang di terminal).
+- Diuji ulang di server dev yang baru dijalankan: 404 sebagai halaman pertama (server dingin), 404 setelah membuka halaman lain, 404 di bawah `/id`, dan dengan cookie `suika_locale` + tema tersimpan. Semuanya hanya 1 kali muat dokumen, tidak ada loop. Build statis dan preview Cloudflare juga tidak pernah loop.
+- Kesimpulan: loop berasal dari server dev lama yang sudah berjalan sejak sebelum restrukturisasi (hapus `app/layout.tsx`, tambah route group `(en)`/`(id)`, `global-not-found.tsx`, dan `experimental.globalNotFound` di `next.config.ts`). Turbopack dev tidak memuat ulang struktur root layout itu dengan bersih tanpa restart.
+- Tindakan: hentikan lalu jalankan ulang `bun run dev` setelah menarik perubahan ini. Kode tidak diubah untuk ini. Kalau loop muncul lagi di server yang baru dijalankan, alternatifnya adalah mengaktifkan `globalNotFound` hanya saat build (bukan dev).
+
+## 16.2 Navbar & Footer di halaman 404
+- Isi 404 dipindah ke komponen bersama `src/components/pages/NotFoundPage.tsx` ({ locale }): Navbar + konten + Footer, sama seperti halaman lain.
+- `global-not-found.tsx` (404 untuk semua URL) memakai `locale="en"`.
+- Versi Indonesia: halaman `src/app/(id)/id/404/page.tsx` menghasilkan `out/id/404.html`. Cloudflare Pages memakai `404.html` terdekat di folder induk, jadi URL yang tidak ada di bawah `/id/...` mendapat 404 berbahasa Indonesia (status tetap 404). Halaman ini `noindex` dan tidak masuk sitemap.
+- Konten: label kecil "404" (mono, muted), heading H2 weight 450, satu kalimat muted, tombol primer pill (kembali ke beranda bahasa yang sama) dan tombol sekunder pill (beranda bahasa lain, ditandai `lang`). Tanpa shadow, spacing kelipatan 8, tanpa warna baru.
+- Teks diambil dari `dictionaries.ts` (`notFound`), bukan di-hardcode.
