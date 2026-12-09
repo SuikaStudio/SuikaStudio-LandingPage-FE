@@ -54,10 +54,13 @@ export function FlowingText({
             style={{
               transitionDelay: isVisible ? `${delayMs + idx * staggerMs}ms` : '0ms',
             }}
-            className={`inline-block transition-all duration-500 ease-out will-change-[opacity,transform,filter] ${
+            // Phones: fade only. Sliding or blurring dozens of words at once gives each its own moving layer and
+            // drops frames on phones; the slide and blur start from md (design.md 15.3).
+            // No permanent will-change; the browser promotes layers only while the transition runs.
+            className={`inline-block transition-opacity md:transition-[opacity,translate,filter] duration-500 ease-out motion-reduce:transition-none ${
               isVisible
-                ? 'opacity-100 translate-y-0 blur-none'
-                : 'opacity-0 translate-y-2.5 blur-[3px]'
+                ? 'opacity-100 md:translate-y-0 md:blur-none'
+                : 'opacity-0 md:translate-y-2.5 md:blur-[3px]'
             }`}
           >
             {word}
