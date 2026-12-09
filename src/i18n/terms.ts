@@ -8,7 +8,7 @@ export type TermsContent = LegalContent<TermsSectionId>;
 export const termsContent: Record<Locale, TermsContent> = {
   id: {
     metaDescription:
-      'Ketentuan Layanan Suika Studio untuk suikastd.dev, Fake Saldo, dan Suika Bot: aturan pemakaian, larangan, donasi, dan batasan tanggung jawab.',
+      'Ketentuan Layanan Suika Studio untuk suikastd.dev, Fekk Saldo, dan Suika Bot: aturan pemakaian, larangan, donasi, dan batasan tanggung jawab.',
     tag: 'Legal',
     title: 'Ketentuan Layanan',
     intro:
@@ -26,7 +26,7 @@ export const termsContent: Record<Locale, TermsContent> = {
       },
       {
         id: 'fekk-saldo',
-        name: 'Fake Saldo',
+        name: 'Fekk Saldo',
         points: ['Hanya untuk hiburan, bukan bukti transaksi.', 'Dilarang keras dipakai untuk menipu.'],
       },
       {
@@ -41,7 +41,7 @@ export const termsContent: Record<Locale, TermsContent> = {
         blocks: [
           {
             type: 'p',
-            text: 'Ketentuan Layanan ini berlaku untuk website suikastd.dev, Fake Saldo (fekk-saldo.suikastd.dev), dan Suika Bot, termasuk situsnya (bot.suikastd.dev) dan bot WhatsApp-nya. Semuanya dikelola Suika Studio ("kami").',
+            text: 'Ketentuan Layanan ini berlaku untuk website suikastd.dev, Fekk Saldo (fekk-saldo.suikastd.dev), dan Suika Bot, termasuk situsnya (bot.suikastd.dev) dan bot WhatsApp-nya. Semuanya dikelola Suika Studio ("kami").',
           },
           {
             type: 'p',
@@ -90,17 +90,17 @@ export const termsContent: Record<Locale, TermsContent> = {
         ],
       },
       'fekk-saldo': {
-        title: 'Fake Saldo',
+        title: 'Fekk Saldo',
         blocks: [
           {
             type: 'p',
-            text: 'Fake Saldo dibuat hanya untuk hiburan dan bercanda dengan teman. Tampilan saldo dan transaksi yang dihasilkan adalah palsu, bukan bukti pembayaran, transfer, atau kepemilikan dana yang sah.',
+            text: 'Fekk Saldo dibuat hanya untuk hiburan dan bercanda dengan teman. Tampilan saldo dan transaksi yang dihasilkan adalah palsu, bukan bukti pembayaran, transfer, atau kepemilikan dana yang sah.',
           },
           { type: 'h3', text: 'Dilarang keras' },
           {
             type: 'list',
             items: [
-              'memakai hasil Fake Saldo untuk menipu, misalnya sebagai bukti transfer palsu kepada penjual, pembeli, atau siapa pun,',
+              'memakai hasil Fekk Saldo untuk menipu, misalnya sebagai bukti transfer palsu kepada penjual, pembeli, atau siapa pun,',
               'memakainya untuk memeras, mengancam, atau menekan orang lain,',
               'memakainya untuk meyakinkan orang lain bahwa transaksi benar-benar terjadi,',
               'memakai data pribadi atau rekening milik orang lain tanpa izin.',
@@ -112,7 +112,7 @@ export const termsContent: Record<Locale, TermsContent> = {
           },
           {
             type: 'p',
-            text: 'Fake Saldo tidak berafiliasi dengan, didukung oleh, atau disponsori bank, e-wallet, atau penyedia pembayaran mana pun. Nama dan merek yang mungkin muncul tetap milik pemiliknya masing-masing.',
+            text: 'Fekk Saldo tidak berafiliasi dengan, didukung oleh, atau disponsori bank, e-wallet, atau penyedia pembayaran mana pun. Nama dan merek yang mungkin muncul tetap milik pemiliknya masing-masing. Nama dan logo di daftar pilihan aplikasi Fekk Saldo adalah plesetan untuk hiburan.',
           },
         ],
       },
@@ -168,14 +168,14 @@ export const termsContent: Record<Locale, TermsContent> = {
         blocks: [
           {
             type: 'p',
-            text: 'Donasi untuk Suika Bot bersifat sukarela dan dipakai untuk membantu biaya operasional dan pengembangan. Donasi tidak memberi imbalan berupa barang, layanan, atau fitur khusus, kecuali jika disebutkan secara jelas.',
+            text: 'Donasi untuk Suika Bot dan Fekk Saldo bersifat sukarela dan dipakai untuk membantu biaya operasional dan pengembangan. Donasi tidak memberi imbalan berupa barang, layanan, atau fitur khusus, kecuali jika disebutkan secara jelas.',
           },
           {
             type: 'list',
             items: [
               'Pembayaran diproses Midtrans dan juga tunduk pada ketentuan Midtrans.',
               'Donasi yang sudah berhasil tidak dapat dikembalikan, kecuali terjadi transaksi ganda, yaitu tertagih atau terkirim dua kali. Pengembalian untuk transaksi ganda bisa dilakukan selama transaksinya tercatat di sistem Midtrans. Hubungi kami di {email} dengan menyertakan bukti transaksinya.',
-              'Nama (atau "Anonim") dan nominal donasi bisa tampil di papan peringkat. Kami berhak menyembunyikan nama atau pesan yang tidak pantas.',
+              'Untuk donasi lewat bot WhatsApp Suika Bot, nama (atau "Anonim") dan nominal donasi bisa tampil di papan peringkat. Donasi di Fekk Saldo tidak ditampilkan di papan peringkat. Kami berhak menyembunyikan nama atau pesan yang tidak pantas.',
             ],
           },
         ],
@@ -185,7 +185,7 @@ export const termsContent: Record<Locale, TermsContent> = {
         blocks: [
           {
             type: 'p',
-            text: 'Seluruh layanan Suika Studio, termasuk nama, logo, maskot, desain antarmuka, ilustrasi, tulisan, kode program, dan template tampilan (misalnya template Fake Saldo), adalah milik Suika Studio dan dilindungi hukum hak kekayaan intelektual, kecuali disebutkan lain.',
+            text: 'Seluruh layanan Suika Studio, termasuk nama, logo, maskot, desain antarmuka, ilustrasi, tulisan, kode program, dan template tampilan (misalnya template Fekk Saldo), adalah milik Suika Studio dan dilindungi hukum hak kekayaan intelektual, kecuali disebutkan lain.',
           },
           { type: 'h3', text: 'Yang boleh' },
           {
@@ -246,7 +246,7 @@ export const termsContent: Record<Locale, TermsContent> = {
           {
             type: 'list',
             items: [
-              'kerugian akibat penyalahgunaan layanan oleh pengguna, termasuk penyalahgunaan hasil Fake Saldo,',
+              'kerugian akibat penyalahgunaan layanan oleh pengguna, termasuk penyalahgunaan hasil Fekk Saldo,',
               'kerugian akibat mengandalkan jawaban fitur AI,',
               'gangguan atau kerugian yang disebabkan layanan pihak ketiga, seperti WhatsApp, Midtrans, atau penyedia hosting,',
               'kerugian tidak langsung yang timbul dari pemakaian atau ketidakmampuan memakai layanan kami.',
@@ -292,7 +292,7 @@ export const termsContent: Record<Locale, TermsContent> = {
   },
   en: {
     metaDescription:
-      'Suika Studio Terms of Service for suikastd.dev, Fake Saldo, and Suika Bot: usage rules, prohibited uses, donations, and limits of liability.',
+      'Suika Studio Terms of Service for suikastd.dev, Fekk Saldo, and Suika Bot: usage rules, prohibited uses, donations, and limits of liability.',
     tag: 'Legal',
     title: 'Terms of Service',
     intro:
@@ -310,7 +310,7 @@ export const termsContent: Record<Locale, TermsContent> = {
       },
       {
         id: 'fekk-saldo',
-        name: 'Fake Saldo',
+        name: 'Fekk Saldo',
         points: ['For entertainment only, never proof of a transaction.', 'Using it to deceive anyone is strictly prohibited.'],
       },
       {
@@ -325,7 +325,7 @@ export const termsContent: Record<Locale, TermsContent> = {
         blocks: [
           {
             type: 'p',
-            text: 'These Terms of Service apply to the suikastd.dev website, Fake Saldo (fekk-saldo.suikastd.dev), and Suika Bot, including its website (bot.suikastd.dev) and its WhatsApp bot. All are run by Suika Studio ("we").',
+            text: 'These Terms of Service apply to the suikastd.dev website, Fekk Saldo (fekk-saldo.suikastd.dev), and Suika Bot, including its website (bot.suikastd.dev) and its WhatsApp bot. All are run by Suika Studio ("we").',
           },
           {
             type: 'p',
@@ -374,17 +374,17 @@ export const termsContent: Record<Locale, TermsContent> = {
         ],
       },
       'fekk-saldo': {
-        title: 'Fake Saldo',
+        title: 'Fekk Saldo',
         blocks: [
           {
             type: 'p',
-            text: 'Fake Saldo is made purely for entertainment and joking around with friends. The balance and transaction displays it creates are fake. They are not valid proof of payment, transfer, or funds.',
+            text: 'Fekk Saldo is made purely for entertainment and joking around with friends. The balance and transaction displays it creates are fake. They are not valid proof of payment, transfer, or funds.',
           },
           { type: 'h3', text: 'Strictly prohibited' },
           {
             type: 'list',
             items: [
-              'using Fake Saldo output to deceive anyone, for example as a fake transfer receipt for a seller, buyer, or anyone else,',
+              'using Fekk Saldo output to deceive anyone, for example as a fake transfer receipt for a seller, buyer, or anyone else,',
               'using it to extort, threaten, or pressure others,',
               'using it to convince others that a transaction actually happened,',
               "using someone else's personal or account details without permission.",
@@ -396,7 +396,7 @@ export const termsContent: Record<Locale, TermsContent> = {
           },
           {
             type: 'p',
-            text: 'Fake Saldo is not affiliated with, endorsed by, or sponsored by any bank, e-wallet, or payment provider. Any names or brands that appear belong to their respective owners.',
+            text: "Fekk Saldo is not affiliated with, endorsed by, or sponsored by any bank, e-wallet, or payment provider. Any names or brands that appear belong to their respective owners. The app names and logos in Fekk Saldo's app list are parodies made for fun.",
           },
         ],
       },
@@ -452,14 +452,14 @@ export const termsContent: Record<Locale, TermsContent> = {
         blocks: [
           {
             type: 'p',
-            text: "Donations to Suika Bot are voluntary and help cover running and development costs. Donations do not come with goods, services, or special features in return, unless clearly stated.",
+            text: "Donations to Suika Bot and Fekk Saldo are voluntary and help cover running and development costs. Donations do not come with goods, services, or special features in return, unless clearly stated.",
           },
           {
             type: 'list',
             items: [
               "Payments are processed by Midtrans and are also subject to Midtrans' terms.",
               'Completed donations are non-refundable, except for duplicate transactions, meaning you were charged or sent the donation twice. Duplicate transactions can be refunded as long as they are recorded in the Midtrans system. Contact us at {email} with proof of the transaction.',
-              'Your name (or "Anonymous") and the amount may appear on the leaderboard. We may hide inappropriate names or messages.',
+              'For donations made through the Suika Bot WhatsApp bot, your name (or "Anonymous") and the amount may appear on the leaderboard. Donations on Fekk Saldo are not shown on the leaderboard. We may hide inappropriate names or messages.',
             ],
           },
         ],
@@ -469,7 +469,7 @@ export const termsContent: Record<Locale, TermsContent> = {
         blocks: [
           {
             type: 'p',
-            text: 'All Suika Studio services, including the name, logo, mascot, interface design, illustrations, writing, source code, and display templates (such as the Fake Saldo templates), belong to Suika Studio and are protected by intellectual property law, unless stated otherwise.',
+            text: 'All Suika Studio services, including the name, logo, mascot, interface design, illustrations, writing, source code, and display templates (such as the Fekk Saldo templates), belong to Suika Studio and are protected by intellectual property law, unless stated otherwise.',
           },
           { type: 'h3', text: 'You may' },
           {
@@ -530,7 +530,7 @@ export const termsContent: Record<Locale, TermsContent> = {
           {
             type: 'list',
             items: [
-              'losses caused by users misusing the services, including misuse of Fake Saldo output,',
+              'losses caused by users misusing the services, including misuse of Fekk Saldo output,',
               "losses caused by relying on the AI feature's answers,",
               'disruptions or losses caused by third-party services such as WhatsApp, Midtrans, or hosting providers,',
               'indirect losses arising from using, or being unable to use, our services.',

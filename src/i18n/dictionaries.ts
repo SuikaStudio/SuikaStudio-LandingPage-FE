@@ -8,6 +8,13 @@ export interface Dictionary {
     openMenu: string;
     closeMenu: string;
   };
+  notFound: {
+    title: string;
+    description: string;
+    homeBtn: string;
+    /** Link to the other locale's home, written in that language. */
+    otherHomeBtn: string;
+  };
   hero: {
     title: string;
     subtitle: string;
@@ -161,6 +168,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       openMenu: "Buka menu",
       closeMenu: "Tutup menu",
     },
+    notFound: {
+      title: "Halaman tidak ditemukan",
+      description: "Halaman yang kamu cari mungkin sudah dipindah atau tidak pernah ada.",
+      homeBtn: "Kembali ke beranda",
+      otherHomeBtn: "English home",
+    },
     hero: {
       title: "Studio Developer Kreatif - Web, IoT, Infra & Bot",
       subtitle:
@@ -186,8 +199,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       },
       fakeSaldo: {
         tag: "02 / WEBSITE",
-        title: "Fake Saldo",
-        desc: "Fake Saldo - sebuah generator untuk membuat tampilan saldo dan transaksi palsu yang kami rancang untuk keseruan dan membantu teman yang dipinjami duit terus. Data yang kamu isi hanya diproses sesaat di server untuk membuat tampilan, lalu dibuang, tanpa disimpan atau dilacak.",
+        title: "Fekk Saldo",
+        desc: "Fekk Saldo - sebuah generator untuk membuat tampilan saldo dan transaksi palsu yang kami rancang untuk keseruan dan membantu teman yang dipinjami duit terus. Data yang kamu isi hanya diproses sesaat di server untuk membuat tampilan, lalu dibuang, tanpa disimpan atau dilacak.",
         openBtn: "Lihat Selengkapnya",
       },
     },
@@ -226,7 +239,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
           question:
             "Apa saja karya unggulan yang sudah dibuat oleh Suika Studio?",
           answer:
-            "Saat ini dua karya unggulan kami yang telah digunakan banyak orang adalah Suika Bot (bot WhatsApp serbaguna untuk mempermudah urusan dan meramaikan suasana grup) serta Fake Saldo (website generator tampilan saldo dan transaksi palsu untuk keseruan).",
+            "Saat ini dua karya unggulan kami yang telah digunakan banyak orang adalah Suika Bot (bot WhatsApp serbaguna untuk mempermudah urusan dan meramaikan suasana grup) serta Fekk Saldo (website generator tampilan saldo dan transaksi palsu untuk keseruan).",
         },
         {
           question: "Apakah karya dan eksperimen di Suika Studio berbayar?",
@@ -396,7 +409,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         desc:
           "Saat logo tidak dipakai, tulis nama kami sebagai dua kata dengan huruf kapital di awal setiap kata.",
         notes: [
-          "Nama produk ditulis sama: Suika Bot, Fake Saldo.",
+          "Nama produk ditulis sama: Suika Bot, Fekk Saldo.",
           "Domain selalu huruf kecil: suikastd.dev.",
           "Huruf kapital semua hanya boleh di label kecil bergaya mono.",
         ],
@@ -431,6 +444,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       openMenu: "Open menu",
       closeMenu: "Close menu",
     },
+    notFound: {
+      title: "Page not found",
+      description: "The page you are looking for may have moved or never existed.",
+      homeBtn: "Back to home",
+      otherHomeBtn: "Beranda bahasa Indonesia",
+    },
     hero: {
       title: "Dev's Creative Studio - Web, IoT, Infra & Bots",
       subtitle:
@@ -456,8 +475,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       },
       fakeSaldo: {
         tag: "02 / WEBSITE",
-        title: "Fake Saldo",
-        desc: "Fake Saldo - a web interface simulator for generating fake balance and transaction displays, designed for fun and to assist friends who are always borrowing money. What you enter is only processed briefly on our server to build the display, then discarded, never stored or tracked.",
+        title: "Fekk Saldo",
+        desc: "Fekk Saldo - a web interface simulator for generating fake balance and transaction displays, designed for fun and to assist friends who are always borrowing money. What you enter is only processed briefly on our server to build the display, then discarded, never stored or tracked.",
         openBtn: "Visit Project Page",
       },
     },
@@ -495,7 +514,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           question: "What are the featured projects built by Suika Studio?",
           answer:
-            "Our flagship public works trusted by many users include Suika Bot (a multi-functional WhatsApp bot crafted to simplify daily tasks and liven up group chats) and Fake Saldo (a web generator for simulating balance and transaction displays for fun).",
+            "Our flagship public works trusted by many users include Suika Bot (a multi-functional WhatsApp bot crafted to simplify daily tasks and liven up group chats) and Fekk Saldo (a web generator for simulating balance and transaction displays for fun).",
         },
         {
           question: "Are projects under Suika Studio free to use?",
@@ -665,7 +684,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         desc:
           "When the logo isn't used, write our name as two words, each starting with a capital letter.",
         notes: [
-          "Product names follow the same rule: Suika Bot, Fake Saldo.",
+          "Product names follow the same rule: Suika Bot, Fekk Saldo.",
           "The domain is always lowercase: suikastd.dev.",
           "All caps is only allowed in small mono-style labels.",
         ],

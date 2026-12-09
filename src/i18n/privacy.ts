@@ -10,7 +10,7 @@ const policy = (label: string, href: string) => ({ label, href });
 export const privacyContent: Record<Locale, PrivacyContent> = {
   id: {
     metaDescription:
-      'Kebijakan privasi Suika Studio untuk suikastd.dev, Fake Saldo, dan Suika Bot: data apa yang dikumpulkan, untuk apa, dan hak kamu.',
+      'Kebijakan privasi Suika Studio untuk suikastd.dev, Fekk Saldo, dan Suika Bot: data apa yang dikumpulkan, untuk apa, dan hak kamu.',
     tag: 'Legal',
     title: 'Kebijakan Privasi',
     intro:
@@ -24,12 +24,18 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
       {
         id: 'website',
         name: 'suikastd.dev',
-        points: ['Tidak ada form, akun, cookie, atau analytics.', 'Pilihan tema dan bahasa hanya disimpan di perangkatmu.'],
+        points: [
+          'Tidak ada form, akun, cookie pelacak, atau iklan. Kunjungan dihitung tanpa cookie lewat Cloudflare Web Analytics.',
+          'Pilihan tema dan bahasa hanya disimpan di perangkatmu.',
+        ],
       },
       {
         id: 'fekk-saldo',
-        name: 'Fake Saldo',
-        points: ['Data yang kamu isi diproses sesaat di server, lalu dibuang.', 'Tidak ada yang disimpan atau dilacak.'],
+        name: 'Fekk Saldo',
+        points: [
+          'Data yang kamu isi diproses sesaat di server, lalu dibuang.',
+          'Tanpa cookie pelacak atau iklan pihak ketiga; kunjungan dihitung tanpa cookie lewat Cloudflare Web Analytics. Alamat IP hanya dipakai sesaat untuk mencegah penyalahgunaan.',
+        ],
       },
       {
         id: 'suika-bot',
@@ -49,7 +55,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
             type: 'list',
             items: [
               'Website suikastd.dev',
-              'Fake Saldo (fekk-saldo.suikastd.dev)',
+              'Fekk Saldo (fekk-saldo.suikastd.dev)',
               'Suika Bot, termasuk situsnya (bot.suikastd.dev) dan bot WhatsApp-nya',
             ],
           },
@@ -63,11 +69,24 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
       website: {
         title: 'Website suikastd.dev',
         blocks: [
-          { type: 'p', text: 'Website ini tidak memiliki form, akun pengguna, cookie, maupun layanan analytics.' },
+          { type: 'p', text: 'Website ini tidak memiliki form atau akun pengguna, dan tidak memakai cookie pelacak maupun iklan.' },
           { type: 'h3', text: 'Yang disimpan di perangkatmu' },
           {
             type: 'p',
-            text: 'Kami memakai localStorage di browser untuk mengingat pilihan tema (terang/gelap) dan bahasa. Data ini tetap di perangkatmu, tidak dikirim ke server kami, dan bisa kamu hapus kapan saja lewat pengaturan browser.',
+            text: 'Pilihan tema (terang/gelap) disimpan di localStorage browser dan tidak pernah dikirim ke server.',
+          },
+          {
+            type: 'p',
+            text: 'Pilihan bahasa disimpan di satu cookie fungsional ("suika_locale", berlaku 1 tahun) agar website langsung terbuka dalam bahasa yang kamu pilih. Cookie ini hanya berisi kode bahasa ("id" atau "en") dan tidak dipakai untuk melacakmu. Pada kunjungan pertama, bahasa dipilih dari pengaturan bahasa browsermu; pengaturan itu tidak disimpan.',
+          },
+          {
+            type: 'p',
+            text: 'Keduanya bisa kamu hapus kapan saja lewat pengaturan browser.',
+          },
+          { type: 'h3', text: 'Statistik kunjungan' },
+          {
+            type: 'p',
+            text: 'Kami memakai Cloudflare Web Analytics untuk menghitung kunjungan secara agregat: halaman yang dibuka, asal kunjungan (referrer), negara, jenis perangkat dan browser, serta kecepatan halaman. Layanan ini tidak memakai cookie atau menyimpan apa pun di perangkatmu, dan tidak dipakai untuk melacakmu antarsitus. Kunjungan dari Uni Eropa tidak ikut dihitung.',
           },
           { type: 'h3', text: 'Log hosting' },
           {
@@ -82,25 +101,51 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
         ],
       },
       'fekk-saldo': {
-        title: 'Fake Saldo',
+        title: 'Fekk Saldo',
         blocks: [
-          { type: 'p', text: 'Fake Saldo tidak memerlukan akun.' },
+          { type: 'p', text: 'Fekk Saldo tidak memerlukan akun.' },
           { type: 'h3', text: 'Data yang kamu isi' },
           {
             type: 'p',
-            text: 'Data yang kamu masukkan ke form (misalnya nama, nomor rekening, atau nominal) dikirim ke server kami hanya untuk divalidasi dan diproses menjadi tampilan yang kamu minta. Setelah hasilnya dikirim kembali ke browsermu, data tersebut dibuang. Data ini:',
+            text: 'Data yang kamu masukkan ke form (misalnya nama, nomor rekening, nominal, atau foto profil) dikirim ke server kami hanya untuk divalidasi dan diproses menjadi tampilan yang kamu minta. Setelah hasilnya dikirim kembali ke browsermu, data tersebut dibuang. Data ini:',
           },
           {
             type: 'list',
             items: [
               'tidak disimpan di database atau penyimpanan lain,',
-              'tidak dicatat di log server,',
+              'tidak dicatat di log aplikasi kami,',
               'tidak dikirim ke pihak ketiga.',
             ],
           },
+          { type: 'p', text: 'Gambar hasilnya juga hilang dari layar setelah 20 detik.' },
+          { type: 'h3', text: 'Alamat IP dan pencegahan penyalahgunaan' },
           {
             type: 'p',
-            text: 'Backend Fake Saldo berjalan di server milik Suika Studio sendiri, sedangkan halamannya di-host di Cloudflare Pages.',
+            text: 'Untuk mencegah penyalahgunaan, server membatasi jumlah permintaan per alamat IP. Alamat IP hanya disimpan sementara di memori (sekitar 1 menit) dan diteruskan ke Cloudflare Turnstile untuk verifikasi bahwa kamu bukan bot. Alamat IP tidak disimpan permanen. Seperti layanan web pada umumnya, jaringan dan server di depan aplikasi kami (termasuk Cloudflare) juga bisa memproses data teknis seperti alamat IP dan waktu akses untuk mengirimkan halaman dan menjaga keamanan.',
+          },
+          { type: 'h3', text: 'Statistik kunjungan & banner promosi' },
+          {
+            type: 'p',
+            text: 'Kami memakai Cloudflare Web Analytics untuk menghitung kunjungan secara agregat: halaman yang dibuka, asal kunjungan (referrer), negara, jenis perangkat dan browser, serta kecepatan halaman. Layanan ini tidak memakai cookie atau menyimpan apa pun di perangkatmu, dan tidak dipakai untuk melacakmu antarsitus. Isi form dan gambar hasil tidak pernah ikut dikirim.',
+          },
+          {
+            type: 'p',
+            text: 'Fekk Saldo tidak memakai cookie pelacak atau iklan pihak ketiga. Banner yang tampil hanya promosi produk Suika Studio sendiri, seperti Suika Bot. Tautannya memuat parameter UTM agar kami tahu kunjungan berasal dari Fekk Saldo.',
+          },
+          { type: 'h3', text: 'Donasi' },
+          {
+            type: 'p',
+            text: 'Donasi di Fekk Saldo diproses Midtrans. Skrip pembayaran Midtrans baru dimuat saat kamu membuka jendela donasi. Data yang kamu isi di jendela donasi (nama atau "Anonim", email, nomor HP, nominal, dan pesan) dikirim ke Midtrans untuk memproses pembayaran. Selama pembayaran, Midtrans (termasuk verifikasi keamanannya) dapat memproses data perangkat dan memakai cookie sesuai kebijakan privasinya. Server kami hanya mencatat ID pesanan dan status pembayaran dari Midtrans, tanpa data pribadi donatur.',
+          },
+          { type: 'h3', text: 'Yang disimpan di perangkatmu' },
+          {
+            type: 'p',
+            text: 'Fekk Saldo memakai localStorage untuk mengingat pilihan tema dan status transaksi donasimu. Data ini tetap di perangkatmu dan bisa kamu hapus kapan saja lewat pengaturan browser.',
+          },
+          { type: 'h3', text: 'Hosting' },
+          {
+            type: 'p',
+            text: 'Backend Fekk Saldo berjalan di server milik Suika Studio sendiri, sedangkan halamannya di-host di Cloudflare Pages.',
           },
         ],
       },
@@ -110,7 +155,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
           { type: 'h3', text: 'Situs Suika Bot' },
           {
             type: 'p',
-            text: 'Situs bot.suikastd.dev tidak memiliki form. Situs ini menampilkan informasi tentang Suika Bot, nomor WhatsApp bot, dan papan peringkat 10 donatur teratas. Papan peringkat hanya menampilkan nama donatur (atau "Anonim") dan nominal donasi.',
+            text: 'Situs bot.suikastd.dev tidak memiliki form. Situs ini menampilkan informasi tentang Suika Bot, nomor WhatsApp bot, dan papan peringkat 10 donatur teratas. Papan peringkat hanya menampilkan nama donatur (atau "Anonim") dan nominal donasi. Kunjungan ke situs ini juga dihitung tanpa cookie lewat Cloudflare Web Analytics, seperti dijelaskan di bagian suikastd.dev di atas.',
           },
           { type: 'h3', text: 'Data yang disimpan bot WhatsApp' },
           {
@@ -159,7 +204,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
             items: [
               {
                 name: 'Cloudflare',
-                desc: 'Hosting halaman suikastd.dev, Fake Saldo, dan situs Suika Bot.',
+                desc: 'Hosting halaman suikastd.dev, Fekk Saldo, dan situs Suika Bot, statistik kunjungan tanpa cookie (Web Analytics) di suikastd.dev, situs Suika Bot, dan Fekk Saldo, serta verifikasi bot (Turnstile) di Fekk Saldo.',
                 links: [policy('Kebijakan privasi Cloudflare', 'https://www.cloudflare.com/privacypolicy/')],
               },
               {
@@ -169,7 +214,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
               },
               {
                 name: 'Midtrans',
-                desc: 'Pemrosesan pembayaran donasi Suika Bot.',
+                desc: 'Pemrosesan pembayaran donasi Suika Bot dan Fekk Saldo.',
                 links: [policy('Pemberitahuan privasi Midtrans', 'https://midtrans.com/id/privacy-notice')],
               },
               {
@@ -192,8 +237,11 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
             type: 'table',
             head: ['Data', 'Masa simpan'],
             rows: [
-              ['Pilihan tema dan bahasa', 'Di perangkatmu, sampai kamu menghapusnya'],
-              ['Data form Fake Saldo', 'Tidak disimpan; dibuang setelah diproses'],
+              ['Pilihan tema', 'Di perangkatmu, sampai kamu menghapusnya'],
+              ['Pilihan bahasa (cookie "suika_locale")', 'Di perangkatmu, 1 tahun atau sampai kamu menghapusnya'],
+              ['Statistik kunjungan (Cloudflare Web Analytics)', 'Data mentah sekitar 7 hari di Cloudflare, lalu diringkas; ringkasan bisa dilihat hingga 6 bulan'],
+              ['Data form Fekk Saldo', 'Tidak disimpan; dibuang setelah diproses'],
+              ['Alamat IP di Fekk Saldo', 'Sekitar 1 menit di memori server, lalu dihapus'],
               ['Feedback Suika Bot', 'Selama layanan masih berjalan, atau sampai kamu meminta penghapusan'],
               ['Data donasi', 'Selama layanan masih berjalan, atau sampai kamu meminta penghapusan'],
               [
@@ -238,7 +286,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
       children: {
         title: 'Anak-anak',
         blocks: [
-          { type: 'p', text: 'Website suikastd.dev dan Fake Saldo bisa digunakan semua umur dan tidak menyimpan data pribadi.' },
+          { type: 'p', text: 'Website suikastd.dev dan Fekk Saldo bisa digunakan semua umur dan tidak menyimpan data pribadi. Pengguna di bawah 18 tahun perlu izin orang tua atau wali untuk berdonasi di Fekk Saldo.' },
           {
             type: 'p',
             text: 'Suika Bot berjalan di WhatsApp, jadi penggunanya harus memenuhi batas usia minimum WhatsApp (minimal 13 tahun, atau lebih di beberapa negara). Pengguna di bawah 18 tahun perlu izin orang tua atau wali untuk memakai fitur yang menyimpan data, terutama donasi.',
@@ -254,7 +302,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
         blocks: [
           {
             type: 'p',
-            text: 'Kami bisa memperbarui kebijakan ini saat layanan berubah, misalnya jika kami menambahkan analytics, form, atau iklan. Tanggal "Terakhir diperbarui" di atas akan ikut diubah. Untuk perubahan penting, kami akan mengumumkannya di website atau kanal resmi kami.',
+            text: 'Kami bisa memperbarui kebijakan ini saat layanan berubah, misalnya jika kami menambahkan form, akun, atau iklan. Tanggal "Terakhir diperbarui" di atas akan ikut diubah. Untuk perubahan penting, kami akan mengumumkannya di website atau kanal resmi kami.',
           },
         ],
       },
@@ -269,7 +317,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
   },
   en: {
     metaDescription:
-      'Suika Studio privacy policy for suikastd.dev, Fake Saldo, and Suika Bot: what data is collected, why, and your rights.',
+      'Suika Studio privacy policy for suikastd.dev, Fekk Saldo, and Suika Bot: what data is collected, why, and your rights.',
     tag: 'Legal',
     title: 'Privacy Policy',
     intro:
@@ -283,12 +331,18 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
       {
         id: 'website',
         name: 'suikastd.dev',
-        points: ['No forms, accounts, cookies, or analytics.', 'Your theme and language choices stay on your device.'],
+        points: [
+          'No forms, accounts, tracking cookies, or ads. Visits are counted without cookies through Cloudflare Web Analytics.',
+          'Your theme and language choices stay on your device.',
+        ],
       },
       {
         id: 'fekk-saldo',
-        name: 'Fake Saldo',
-        points: ['What you type is processed briefly on our server, then discarded.', 'Nothing is stored or tracked.'],
+        name: 'Fekk Saldo',
+        points: [
+          'What you type is processed briefly on our server, then discarded.',
+          'No tracking cookies or third-party ads; visits are counted without cookies through Cloudflare Web Analytics. Your IP address is used only briefly to prevent abuse.',
+        ],
       },
       {
         id: 'suika-bot',
@@ -308,7 +362,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
             type: 'list',
             items: [
               'The suikastd.dev website',
-              'Fake Saldo (fekk-saldo.suikastd.dev)',
+              'Fekk Saldo (fekk-saldo.suikastd.dev)',
               'Suika Bot, including its website (bot.suikastd.dev) and its WhatsApp bot',
             ],
           },
@@ -322,11 +376,24 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
       website: {
         title: 'The suikastd.dev website',
         blocks: [
-          { type: 'p', text: 'This website has no forms, user accounts, cookies, or analytics.' },
+          { type: 'p', text: 'This website has no forms or user accounts, and uses no tracking cookies or ads.' },
           { type: 'h3', text: 'Stored on your device' },
           {
             type: 'p',
-            text: 'We use your browser’s localStorage to remember your theme (light/dark) and language. This stays on your device, is never sent to our servers, and you can clear it at any time in your browser settings.',
+            text: 'Your theme (light/dark) is kept in your browser’s localStorage and is never sent to our servers.',
+          },
+          {
+            type: 'p',
+            text: 'Your language choice is kept in one functional cookie ("suika_locale", valid for 1 year) so the website opens in the language you picked. It only holds the language code ("id" or "en") and is not used to track you. On your first visit, the language is picked from your browser’s language setting, which is not stored.',
+          },
+          {
+            type: 'p',
+            text: 'You can clear both at any time in your browser settings.',
+          },
+          { type: 'h3', text: 'Visit statistics' },
+          {
+            type: 'p',
+            text: 'We use Cloudflare Web Analytics to count visits in aggregate: pages opened, where visits come from (referrer), country, device and browser type, and page speed. It uses no cookies, stores nothing on your device, and is not used to track you across sites. Visits from the European Union are not counted.',
           },
           { type: 'h3', text: 'Hosting logs' },
           {
@@ -341,25 +408,51 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
         ],
       },
       'fekk-saldo': {
-        title: 'Fake Saldo',
+        title: 'Fekk Saldo',
         blocks: [
-          { type: 'p', text: 'Fake Saldo does not require an account.' },
+          { type: 'p', text: 'Fekk Saldo does not require an account.' },
           { type: 'h3', text: 'What you type' },
           {
             type: 'p',
-            text: 'The data you enter in the form (for example a name, account number, or amount) is sent to our server only to be validated and turned into the display you asked for. Once the result is sent back to your browser, the data is discarded. It is:',
+            text: 'The data you enter in the form (for example a name, account number, amount, or profile photo) is sent to our server only to be validated and turned into the display you asked for. Once the result is sent back to your browser, the data is discarded. It is:',
           },
           {
             type: 'list',
             items: [
               'not stored in a database or anywhere else,',
-              'not recorded in server logs,',
+              'not recorded in our application logs,',
               'not sent to any third party.',
             ],
           },
+          { type: 'p', text: 'The resulting image also disappears from your screen after 20 seconds.' },
+          { type: 'h3', text: 'IP address and abuse prevention' },
           {
             type: 'p',
-            text: "Fake Saldo's backend runs on Suika Studio's own server; its pages are hosted on Cloudflare Pages.",
+            text: 'To prevent abuse, our server limits the number of requests per IP address. Your IP address is kept only briefly in memory (about 1 minute) and is passed to Cloudflare Turnstile to verify that you are not a bot. It is never stored permanently. Like any web service, the network and servers in front of our application (including Cloudflare) may also process technical data such as IP address and access time to deliver pages and keep them secure.',
+          },
+          { type: 'h3', text: 'Visit statistics & promotional banner' },
+          {
+            type: 'p',
+            text: 'We use Cloudflare Web Analytics to count visits in aggregate: pages opened, where visits come from (referrer), country, device and browser type, and page speed. It uses no cookies, stores nothing on your device, and is not used to track you across sites. What you type in the form and the resulting image are never sent.',
+          },
+          {
+            type: 'p',
+            text: "Fekk Saldo uses no tracking cookies or third-party ads. The only banner shown promotes Suika Studio's own products, such as Suika Bot. Its link carries UTM parameters so we know the visit came from Fekk Saldo.",
+          },
+          { type: 'h3', text: 'Donations' },
+          {
+            type: 'p',
+            text: "Donations on Fekk Saldo are processed by Midtrans. Midtrans's payment script only loads when you open the donation window. What you enter in the donation window (your name or \"Anonymous\", email, phone number, amount, and message) is sent to Midtrans to process the payment. During payment, Midtrans (including its security checks) may process device data and use cookies under its own privacy policy. Our server only records the order ID and payment status from Midtrans, with no personal data about the donor.",
+          },
+          { type: 'h3', text: 'Stored on your device' },
+          {
+            type: 'p',
+            text: 'Fekk Saldo uses localStorage to remember your theme and the status of your donation transaction. This stays on your device, and you can clear it at any time in your browser settings.',
+          },
+          { type: 'h3', text: 'Hosting' },
+          {
+            type: 'p',
+            text: "Fekk Saldo's backend runs on Suika Studio's own server; its pages are hosted on Cloudflare Pages.",
           },
         ],
       },
@@ -369,7 +462,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
           { type: 'h3', text: 'The Suika Bot website' },
           {
             type: 'p',
-            text: 'bot.suikastd.dev has no forms. It shows information about Suika Bot, the bot’s WhatsApp number, and a leaderboard of the top 10 donors. The leaderboard only shows the donor’s name (or "Anonymous") and the amount.',
+            text: 'bot.suikastd.dev has no forms. It shows information about Suika Bot, the bot’s WhatsApp number, and a leaderboard of the top 10 donors. The leaderboard only shows the donor’s name (or "Anonymous") and the amount. Visits to this website are also counted without cookies through Cloudflare Web Analytics, as described in the suikastd.dev section above.',
           },
           { type: 'h3', text: 'Data stored by the WhatsApp bot' },
           {
@@ -418,7 +511,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
             items: [
               {
                 name: 'Cloudflare',
-                desc: 'Hosts the pages of suikastd.dev, Fake Saldo, and the Suika Bot website.',
+                desc: 'Hosts the pages of suikastd.dev, Fekk Saldo, and the Suika Bot website, provides cookie-free visit statistics (Web Analytics) on suikastd.dev, the Suika Bot website, and Fekk Saldo, and bot verification (Turnstile) on Fekk Saldo.',
                 links: [policy('Cloudflare privacy policy', 'https://www.cloudflare.com/privacypolicy/')],
               },
               {
@@ -428,7 +521,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
               },
               {
                 name: 'Midtrans',
-                desc: 'Processes Suika Bot donation payments.',
+                desc: 'Processes donation payments for Suika Bot and Fekk Saldo.',
                 links: [policy('Midtrans privacy notice', 'https://midtrans.com/privacy-notice')],
               },
               {
@@ -451,8 +544,11 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
             type: 'table',
             head: ['Data', 'Kept for'],
             rows: [
-              ['Theme and language choice', 'On your device, until you clear it'],
-              ['Fake Saldo form data', 'Not stored; discarded after processing'],
+              ['Theme choice', 'On your device, until you clear it'],
+              ['Language choice ("suika_locale" cookie)', 'On your device, 1 year or until you clear it'],
+              ['Visit statistics (Cloudflare Web Analytics)', 'Raw data about 7 days at Cloudflare, then aggregated; summaries viewable for up to 6 months'],
+              ['Fekk Saldo form data', 'Not stored; discarded after processing'],
+              ['IP address on Fekk Saldo', 'About 1 minute in server memory, then deleted'],
               ['Suika Bot feedback', 'As long as the service runs, or until you ask us to delete it'],
               ['Donation records', 'As long as the service runs, or until you ask us to delete it'],
               [
@@ -497,7 +593,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
       children: {
         title: 'Children',
         blocks: [
-          { type: 'p', text: 'The suikastd.dev website and Fake Saldo are suitable for all ages and do not store personal data.' },
+          { type: 'p', text: 'The suikastd.dev website and Fekk Saldo are suitable for all ages and do not store personal data. Users under 18 need permission from a parent or guardian to donate on Fekk Saldo.' },
           {
             type: 'p',
             text: "Suika Bot runs on WhatsApp, so its users must meet WhatsApp's minimum age (at least 13, or higher in some countries). Users under 18 need a parent's or guardian's permission to use features that store data, especially donations.",
@@ -513,7 +609,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
         blocks: [
           {
             type: 'p',
-            text: 'We may update this policy when our services change, for example if we add analytics, forms, or ads. The "Last updated" date above will change with it. For significant changes, we will announce them on our website or official channels.',
+            text: 'We may update this policy when our services change, for example if we add forms, accounts, or ads. The "Last updated" date above will change with it. For significant changes, we will announce them on our website or official channels.',
           },
         ],
       },
