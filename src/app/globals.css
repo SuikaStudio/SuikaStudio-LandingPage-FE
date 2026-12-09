@@ -89,7 +89,8 @@
   --on-accent: #ffffff;
   --brand: #b4e41c;
   --brand-fg: #617b0f;
-  color-scheme: light;
+  /* "only" stops browsers with force dark (Android WebView, Chrome "Darken websites") from recoloring the light theme */
+  color-scheme: only light;
 }
 
 :root.dark,
