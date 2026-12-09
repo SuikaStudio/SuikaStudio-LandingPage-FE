@@ -1,10 +1,8 @@
-'use client';
-
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Mail } from 'lucide-react';
 import type { Locale } from '@/types';
-import { useLanguage } from '@/i18n/LanguageContext';
+import { localePath } from '@/i18n/locale';
 import type { LegalBlock, LegalContent, LegalMeta } from '@/i18n/legal';
 import { siteConfig } from '@/data/siteConfig';
 import { SectionToc } from '@/components/ui/SectionToc';
@@ -13,8 +11,8 @@ const linkClass = 'text-fg underline decoration-line-strong underline-offset-4 t
 
 const TOKEN = /(\{email\}|\[[^\]]+\]\([^)]+\))/;
 
-/** Renders `{email}` as a mailto link and `[label](href)` as a link (internal paths via next/link). */
-function RichText({ text, email }: { text: string; email: string }) {
+/** Renders `{email}` as a mailto link and `[label](href)` as a link (internal paths via next/link, in the current locale). */
+function RichText({ text, email, locale }: { text: string; email: string; locale: Locale }) {
   return text.split(TOKEN).map((part, i) => {
     if (part === '{email}') {
       return (
@@ -27,7 +25,7 @@ function RichText({ text, email }: { text: string; email: string }) {
     if (link) {
       const [, label, href] = link;
       return href.startsWith('/') ? (
-        <Link key={i} href={href} className={linkClass}>
+        <Link key={i} href={localePath(locale, href)} className={linkClass}>
           {label}
         </Link>
       ) : (
@@ -40,12 +38,12 @@ function RichText({ text, email }: { text: string; email: string }) {
   });
 }
 
-function Block({ block, email }: { block: LegalBlock; email: string }) {
+function Block({ block, email, locale }: { block: LegalBlock; email: string; locale: Locale }) {
   switch (block.type) {
     case 'p':
       return (
         <p className="text-base leading-relaxed text-muted sm:text-body">
-          <RichText text={block.text} email={email} />
+          <RichText text={block.text} email={email} locale={locale} />
         </p>
       );
     case 'h3':
@@ -55,7 +53,7 @@ function Block({ block, email }: { block: LegalBlock; email: string }) {
         <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed text-muted marker:text-line-strong sm:text-body">
           {block.items.map((item) => (
             <li key={item}>
-              <RichText text={item} email={email} />
+              <RichText text={item} email={email} locale={locale} />
             </li>
           ))}
         </ul>
@@ -144,11 +142,11 @@ interface LegalDocumentProps<Id extends string> {
   ids: readonly Id[];
   content: Record<Locale, LegalContent<Id>>;
   meta: LegalMeta;
+  locale: Locale;
 }
 
 /** Long-form legal page: header, summary cards, sticky contents, numbered sections (design.md 11.6, 12.3). */
-export function LegalDocument<Id extends string>({ ids, content, meta }: LegalDocumentProps<Id>) {
-  const { locale } = useLanguage();
+export function LegalDocument<Id extends string>({ ids, content, meta, locale }: LegalDocumentProps<Id>) {
   const c = content[locale];
   const date = (iso: string) =>
     new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
@@ -208,7 +206,7 @@ export function LegalDocument<Id extends string>({ ids, content, meta }: LegalDo
               </h2>
               <div className="mt-6 space-y-4">
                 {c.sections[id].blocks.map((block, j) => (
-                  <Block key={j} block={block} email={meta.email} />
+                  <Block key={j} block={block} email={meta.email} locale={locale} />
                 ))}
               </div>
             </section>
