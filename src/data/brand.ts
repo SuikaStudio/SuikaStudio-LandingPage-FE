@@ -34,6 +34,13 @@ export const logoFiles = {
   logogram: '/brand/logo-icon.png',
 } as const;
 
+/** Lighter WebP copies used to display the logos on the page; downloads keep the original PNGs (logoDownloads). */
+export const logoDisplayFiles = {
+  horizontal: { light: '/web/logo-light.webp', dark: '/web/logo-dark.webp' },
+  vertical: { light: '/web/logo-title-down-256.webp', dark: '/web/logo-title-down-dark-256.webp' },
+  logogram: '/web/logo-icon-256.webp',
+} as const;
+
 /** Wordmark colour inside each horizontal/vertical variant, measured from the PNGs. */
 export const wordmarkColor: Record<LogoTone, string> = {
   light: '#000000',
